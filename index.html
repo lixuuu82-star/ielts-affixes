@@ -71,6 +71,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .masthead .sub b{color:var(--ink)}
 .mast-byline{margin:14px 0 0;font-family:var(--serif);font-size:15px;letter-spacing:.18em;text-indent:.18em;color:var(--navy)}
 footer .foot-byline{display:block;margin-top:8px;letter-spacing:.18em;text-indent:.18em;color:var(--navy)}
+.byline{font-family:var(--serif);font-size:13.5px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.sec-head .byline{margin-left:auto;padding-bottom:3px;text-align:right}
+.head-byline{margin:8px 0 0}
+.view-byline{margin-top:40px;padding-top:16px;border-top:1px solid var(--line-soft);text-align:center;font-family:var(--serif);font-size:14px;letter-spacing:.18em;text-indent:.18em;color:var(--navy)}
+@media(max-width:560px){.sec-head{flex-wrap:wrap}.sec-head .byline{margin-left:0;width:100%;text-align:right;padding-bottom:0}}
 .howto{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:14px;color:var(--muted)}
 .sec-title{font-family:var(--serif);font-size:clamp(24px,5.4vw,32px);font-weight:700;color:var(--navy);margin:36px 0 6px;line-height:1.4;letter-spacing:.03em}
 .sec-sub{color:var(--muted);margin:0 0 8px;font-size:15.5px}
@@ -334,6 +339,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
   <div id="mapHome">
     <header class="greet">
       <h1>闯关练习</h1>
+      <p class="byline head-byline">整理：Ariel班班</p>
       <p>不用看长文。每关先花 <b>20 秒</b>看一个钩子，再答 <b>8 道小题</b>——选一选、拼一拼。答错的题会自动排到最后<b>再练一次</b>，答对才算过关。</p>
       <div class="row">
         <button class="btn" id="startNext" type="button">开始第 1 关</button>
@@ -353,6 +359,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
         <span class="go">去配对 →</span>
       </button>
     </div>
+    <p class="view-byline">Ariel班班</p>
   </div>
 
   <div class="player" id="player" hidden>
@@ -363,6 +370,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
     </div>
     <div class="progress"><i id="pBar"></i></div>
     <div class="card stage" id="stage"></div>
+    <p class="view-byline">Ariel班班</p>
   </div>
 </div>
 
@@ -371,6 +379,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
   <div class="flash-wrap">
     <h2 class="sec-title">闪卡练习</h2>
     <p class="sec-sub">先自己想意思，点卡片翻面验证。打完分自动下一张。</p>
+    <p class="byline head-byline">整理：Ariel班班</p>
     <div class="deck-bar" id="deckBar">
       <button type="button" data-deck="confuse" class="on">易混词缀</button>
       <button type="button" data-deck="roots">高频词根</button>
@@ -401,6 +410,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
       <span id="fProg"></span>
       <span id="fScore"></span>
     </div>
+    <p class="view-byline">Ariel班班</p>
   </div>
 </div>
 
@@ -409,6 +419,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
   <div class="match-wrap">
     <h2 class="sec-title">配对练习</h2>
     <p class="sec-sub">先点左边一个词缀，再点右边它的意思。配对成功就消除，全部消完过关。</p>
+    <p class="byline head-byline">整理：Ariel班班</p>
     <div class="flash-meta" style="margin-top:10px">
       <span id="mProg"></span><span id="mMoves"></span>
     </div>
@@ -421,6 +432,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
       <button class="btn" id="mNext" type="button" hidden>下一轮</button>
       <button class="btn ghost" id="mRestart" type="button">换一组</button>
     </div>
+    <p class="view-byline">Ariel班班</p>
   </div>
 </div>
 
@@ -485,19 +497,19 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 </div>
 
 <section class="dict-sec" id="prefix">
-  <div class="sec-head"><div class="badge">第一章</div><h2>易混前缀｜方向与关系</h2></div>
+  <div class="sec-head"><div class="badge">第一章</div><h2>易混前缀｜方向与关系</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">前缀决定<b>方向和关系</b>。最容易错的几组，本质是同一个意思换了长相（com/con、in/im），或者长得像意思完全不同（pre/pro/per）。</p>
   <div id="prefixGroups"></div>
 </section>
 
 <section class="dict-sec" id="suffix">
-  <div class="sec-head"><div class="badge">第二章</div><h2>易混后缀｜词性与拼写结尾</h2></div>
+  <div class="sec-head"><div class="badge">第二章</div><h2>易混后缀｜词性与拼写结尾</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">后缀决定<b>词性和拼写结尾</b>，也是拼写最容易丢分的地方。每组都给了判断顺序——先走默认款，再看例外名单。</p>
   <div id="suffixGroups"></div>
 </section>
 
 <section class="dict-sec" id="roots">
-  <div class="sec-head"><div class="badge">第三章</div><h2>高频词根｜60 个</h2></div>
+  <div class="sec-head"><div class="badge">第三章</div><h2>高频词根｜60 个</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">词根是单词的<b>心脏</b>。认识一个根，一串词都能猜。每个根配一句钩子 + 一组词族，背词时先拆：<b>前缀 + 词根 + 后缀</b>。</p>
   <div id="rootGrid"></div>
   <div class="card spell" style="margin-top:16px" data-searchable>
@@ -516,19 +528,19 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 </section>
 
 <section class="dict-sec" id="common">
-  <div class="sec-head"><div class="badge">第四章</div><h2>常用词缀｜不混但高频</h2></div>
+  <div class="sec-head"><div class="badge">第四章</div><h2>常用词缀｜不混但高频</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">这部分不用纠结拼写，<b>认意思</b>就行：前缀按意思分组，后缀按词性分组。阅读里见到生词，先认前缀后缀，意思猜个八九不离十。</p>
   <div id="commonGroups"></div>
 </section>
 
 <section class="dict-sec" id="spelling">
-  <div class="sec-head"><div class="badge">第五章</div><h2>常见易错拼写</h2></div>
+  <div class="sec-head"><div class="badge">第五章</div><h2>常见易错拼写</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">耳朵听不出来、只能靠规则记的，都收在这里。<b>metallurgy</b> 你已经掌握了，卡片留着随时复习。</p>
   <div class="spell-grid" id="spellGrid"></div>
 </section>
 
 <section class="dict-sec" id="cheat">
-  <div class="sec-head"><div class="badge">第六章</div><h2>一页速查表</h2></div>
+  <div class="sec-head"><div class="badge">第六章</div><h2>一页速查表</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">背词卡住时，<b>30 秒定位</b>。建议截图存手机，地铁上也能瞄一眼。</p>
   <div class="tbl-wrap" data-searchable>
     <table class="hand cheat">
@@ -539,7 +551,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 </section>
 
 <section class="dict-sec" id="quiz">
-  <div class="sec-head"><div class="badge">第七章</div><h2>自测｜24 题复习练习</h2></div>
+  <div class="sec-head"><div class="badge">第七章</div><h2>自测｜24 题复习练习</h2><span class="byline">整理：Ariel班班</span></div>
   <p class="sec-desc">专考这几个常见易错点，<b>无提示、拼写算分</b>。选完立刻判，错题最后集中复盘（带中文翻译和解析）。</p>
   <div class="card quiz-card">
     <div class="quiz-top">
