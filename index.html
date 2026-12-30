@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>易混淆词根词缀整理</title>
+<style>
+:root{
+  --bg:#f0ede5; --paper:#fffefa; --paper2:#faf8f2; --alt:#edf3f9;
+  --ink:#26313d; --muted:#67727f; --line:#d5dfe9; --line-soft:#e2eaf2;
+  --navy:#173a5e; --navy2:#20507e; --navy-soft:#edf3f9;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong","SimSun","NSimSun",serif;
+  --en-serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --accent:#173a5e; --accent-dark:#173a5e; --accent-soft:#eef3f8;
+  --good:#2e6b4f; --good-bg:#e8f2ec; --bad:#9c463f; --bad-bg:#f8ecea;
+  --gold:#96762a; --shadow:0 1px 3px rgba(23,58,94,.06),0 12px 32px rgba(23,58,94,.07);
+  color-scheme:light;
+}
+html[data-theme="night"]{
+  --bg:#0e141b; --paper:#161f29; --paper2:#1b2632; --alt:#1a2531;
+  --ink:#dde6ee; --muted:#9fb0bf; --line:#2d3d4d; --line-soft:#263645;
+  --navy:#a9c8e4; --navy2:#c3d9ec; --navy-soft:#1e2e3f;
+  --accent:#a9c8e4; --accent-dark:#a9c8e4; --accent-soft:#1e2e3f;
+  --good:#8fd0ab; --good-bg:#20382c; --bad:#eda79d; --bad-bg:#402b29;
+  --gold:#dcbf7d; --shadow:0 1px 3px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font-family:var(--sans);
+  background:var(--bg);
+  font-size:16px;line-height:1.85;letter-spacing:.01em;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transition:background .3s,color .3s;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+.en{font-family:var(--serif);letter-spacing:.02em}
+.wrap{max-width:1060px;margin:0 auto;background:var(--paper);padding:22px 52px 60px;box-shadow:var(--shadow);min-height:100vh}
+@media(max-width:760px){.wrap{padding:16px 18px 48px;box-shadow:none}body{font-size:15.5px}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px}
+[hidden]{display:none!important}
+.view{display:none}
+.view.active{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view.active{animation:none}*{transition:none!important}}
+
+/* ---------- top bar / stats ---------- */
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;flex:1;font-size:14px;color:var(--muted)}
+.stat{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.stat b,.stat span[id]{color:var(--ink);font-weight:700}
+.stat .ic{color:var(--gold)}
+.stat .heart{color:var(--bad)}
+.theme-btn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 14px;font-size:14px;min-height:38px;color:var(--muted)}
+.theme-btn:hover{color:var(--navy);border-color:var(--navy)}
+
+/* ---------- masthead / chapter heads ---------- */
+.masthead{text-align:center;padding:52px 12px 10px}
+.mast-en{font-family:var(--en-serif);font-size:clamp(38px,7vw,58px);font-weight:400;letter-spacing:.045em;color:var(--navy);line-height:1.15}
+.mast-sub{margin:12px 0 0;font-family:var(--serif);font-size:15px;letter-spacing:.26em;color:var(--muted)}
+.mast-rule{width:64px;height:2px;background:var(--navy);margin:26px auto 0;opacity:.75}
+.masthead h1{margin:30px 0 0;font-family:var(--serif);font-size:clamp(26px,5.4vw,36px);font-weight:700;color:var(--navy);line-height:1.4;letter-spacing:.04em}
+.masthead .sub{margin:16px auto 0;max-width:660px;font-size:15.5px;line-height:1.9;color:var(--muted);text-align:center}
+.masthead .sub b{color:var(--ink)}
+.howto{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:14px;color:var(--muted)}
+.sec-title{font-family:var(--serif);font-size:clamp(24px,5.4vw,32px);font-weight:700;color:var(--navy);margin:36px 0 6px;line-height:1.4;letter-spacing:.03em}
+.sec-sub{color:var(--muted);margin:0 0 8px;font-size:15.5px}
+.chapter-note{margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{border:1px solid var(--navy);border-radius:6px;padding:11px 24px;font-weight:700;font-size:16px;background:var(--navy);color:#fff;min-height:48px}
+html[data-theme="night"] .btn{background:#20507e;border-color:#20507e;color:#fff}
+.btn:hover{background:var(--navy2)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--paper);color:var(--navy);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--navy);background:var(--navy-soft)}
+.btn.small{padding:8px 18px;font-size:15px;min-height:42px}
+.btn[hidden]{display:none}
+
+/* ---------- handbook tables ---------- */
+.tbl-wrap{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper)}
+table.hand{width:100%;border-collapse:collapse;font-size:15.5px}
+table.hand thead th{
+  background:#173a5e;color:#fff;text-align:center;
+  font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.3em;text-indent:.3em;
+  padding:14px 16px;border-right:1px solid rgba(255,255,255,.18);white-space:nowrap;
+}
+table.hand thead th:last-child{border-right:none}
+table.hand tbody td{padding:17px 18px;border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);vertical-align:top;line-height:1.85}
+table.hand tbody td:last-child{border-right:none}
+table.hand tbody tr:nth-child(even){background:var(--alt)}
+table.hand tbody tr:last-child td{border-bottom:none}
+td.c-form{width:18%}
+td.c-form .form{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.35;color:var(--navy);letter-spacing:.01em;overflow-wrap:anywhere}
+td.c-form .tag{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+td.c-mean{width:20%;font-weight:600}
+td.c-ex{width:34%;color:var(--ink)}
+td.c-ex b{font-family:var(--en-serif);font-size:17px;font-weight:700;color:var(--navy)}
+td.c-tip{width:28%;color:var(--muted);font-size:14.5px}
+td.c-tip b{color:var(--ink)}
+table.hand.cheat td:first-child{width:24%;font-weight:600}
+table.hand.cheat td .en{font-size:16.5px}
+.hidden-by-search{display:none!important}
+@media(max-width:700px){
+  table.hand thead{display:none}
+  table.hand,table.hand tbody,table.hand tr,table.hand td{display:block;width:100%}
+  table.hand tbody tr{padding:18px 16px 16px;border-bottom:1px solid var(--line)}
+  table.hand tbody tr:last-child{border-bottom:none}
+  table.hand tbody td{border:none;padding:0}
+  td.c-form .form{display:inline;font-size:23px}
+  td.c-form .tag{display:inline;margin:0 0 0 10px}
+  td.c-mean{margin-top:4px;font-size:16px;color:var(--ink)}
+  td.c-ex{margin-top:8px;line-height:1.9}
+  td.c-tip{margin-top:12px;background:var(--navy-soft);border-radius:4px;padding:11px 14px;line-height:1.85}
+  td.c-tip::before{content:"怎么记 · ";font-weight:700;color:var(--navy)}
+  td.c-tip:empty{display:none}
+  table.hand.cheat td{padding:2px 0}
+  table.hand.cheat td::before{content:attr(data-l)"：";font-weight:700;color:var(--navy)}
+}
+
+/* ---------- dictionary sections ---------- */
+.sticky{position:sticky;top:0;z-index:50;margin:34px -52px 0;padding:14px 52px 12px;background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sticky{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:6px;padding:8px 16px;font-size:16px;background:var(--paper2);outline:none;color:var(--ink)}
+.searchrow input:focus{border-color:var(--navy);background:var(--paper)}
+.searchrow button{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--muted);font-weight:500;padding:0 18px;min-height:46px}
+.searchrow button:hover{color:var(--navy);border-color:var(--navy)}
+#searchMsg{font-size:13.5px;color:var(--muted);margin:6px 2px 0;min-height:18px}
+nav.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+nav.chips a{display:inline-flex;align-items:center;min-height:36px;padding:3px 13px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--muted);text-decoration:none;font-size:14px}
+nav.chips a:hover{color:var(--navy);border-color:var(--navy)}
+nav.chips a.hot{color:var(--navy);border-color:var(--navy);font-weight:700}
+section.dict-sec{margin-top:58px;scroll-margin-top:190px}
+@media(min-width:761px){section.dict-sec{scroll-margin-top:165px}}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--navy);padding-bottom:10px}
+.sec-head .badge{flex:none;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.3em}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(23px,5vw,30px);font-weight:700;color:var(--navy);line-height:1.35;letter-spacing:.03em}
+.sec-desc{margin:14px 0 4px;color:var(--muted);font-size:15.5px;line-height:1.9;max-width:780px}
+.sec-desc b{color:var(--ink)}
+.sec-desc .en{font-size:17px;color:var(--navy);font-weight:700}
+.group{margin-top:40px}
+.group-title{margin:0 0 14px}
+.group-title h3{margin:0;font-family:var(--serif);font-size:19.5px;font-weight:700;color:var(--navy);line-height:1.5}
+.group-title h3 .en{font-size:21px}
+.group-title .hook{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.group-title .hook::before{content:"判断口诀：";font-weight:700;color:var(--navy)}
+.spell-grid{display:grid;gap:16px;margin-top:20px}
+@media(min-width:800px){.spell-grid{grid-template-columns:1fr 1fr}}
+.spell{padding:20px 22px}
+.spell h4{margin:0 0 10px;font-family:var(--serif);font-size:17.5px;font-weight:700;color:var(--navy);line-height:1.55}
+.spell p,.spell li{font-size:14.5px}
+.spell p{margin:7px 0}
+.spell ul{margin:7px 0;padding-left:20px}
+.spell .big{font-family:var(--en-serif);font-size:30px;font-weight:700;line-height:1.35;color:var(--navy)}
+.spell .big .g{background:var(--navy-soft);border-radius:3px;padding:0 5px}
+.pair{display:grid;gap:0;margin-top:8px}
+@media(min-width:640px){.pair{grid-template-columns:1fr 1fr;column-gap:28px}}
+.pair span{border-bottom:1px dashed var(--line);padding:7px 2px;font-size:14.5px}
+.pair b{font-family:var(--en-serif);font-size:16.5px;color:var(--navy)}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line-soft);text-align:center;color:var(--muted);font-family:var(--serif);font-size:14.5px;letter-spacing:.08em}
+
+/* ---------- quiz / player shared ---------- */
+.progress{height:6px;border-radius:3px;background:var(--navy-soft);overflow:hidden;margin:16px 0 20px}
+.progress i{display:block;height:100%;width:0;background:var(--navy);border-radius:3px;transition:width .35s}
+html[data-theme="night"] .progress i{background:#7fa8cc}
+.qtext{font-family:var(--serif);font-size:21px;font-weight:600;margin:10px 0 4px;line-height:1.65}
+.qtext .blank{display:inline-block;min-width:64px;border-bottom:2px solid var(--navy);text-align:center;color:var(--navy)}
+.qtrans{font-size:14.5px;color:var(--muted);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:13px 17px;font-size:16px;min-height:54px;transition:border-color .15s,background .15s}
+.opt .en{font-size:19px;font-weight:600}
+.opt:hover{border-color:var(--navy)}
+.opt:active{transform:translateY(1px)}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{opacity:1;color:inherit;cursor:default}
+.opt.right:disabled{color:var(--good)} .opt.wrong:disabled{color:var(--bad)}
+.feedback{display:none;margin-top:16px;border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:15px;background:var(--paper2)}
+.feedback.show{display:block}
+.feedback b.ok{color:var(--good)} .feedback b.no{color:var(--bad)}
+.feedback .en{font-size:17px;font-weight:700}
+.stage-btns,.quiz-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.wrong-item{border:1px solid var(--line);border-radius:6px;background:var(--paper2);padding:13px 17px;margin-top:12px;font-size:14.5px}
+.wrong-item p{margin:4px 0}
+.wrong-item .en{font-size:16.5px;font-weight:700}
+.result{display:none;margin-top:18px}
+.result.show{display:block}
+.result .verdict{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy)}
+.quiz-card{padding:24px 26px;margin-top:20px}
+@media(max-width:600px){.quiz-card{padding:20px 18px}}
+.quiz-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qnum{font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:.14em}
+.quiz-top .score{font-size:14px;color:var(--muted)}
+.quiz-top .score::before{content:""; }
+
+/* ---------- level list ---------- */
+.greet{padding:36px 0 6px}
+.greet h1{margin:0;font-family:var(--serif);font-size:clamp(26px,5.6vw,36px);line-height:1.45;font-weight:700;color:var(--navy);letter-spacing:.03em}
+.greet p{margin:12px 0 0;font-size:15.5px;color:var(--muted);max-width:640px}
+.greet p b{color:var(--ink)}
+.greet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.path{margin:30px 0 8px;border-top:1px solid var(--line)}
+.level{display:flex;gap:18px;align-items:center;width:100%;text-align:left;background:var(--paper);border:none;border-bottom:1px solid var(--line);border-radius:0;padding:18px 6px;transition:background .15s}
+.level:hover{background:var(--alt)}
+.level .node{flex:none;min-width:66px;text-align:center;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--navy);background:var(--navy-soft);border-radius:4px;padding:9px 6px}
+.level.done .node{background:#173a5e;color:#fff}
+.level .info{flex:1;min-width:0}
+.level .info h3{margin:0;font-family:var(--serif);font-size:18.5px;font-weight:700;line-height:1.45}
+.level .info p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.level .meta{flex:none;text-align:right}
+.level .stars{color:var(--gold);font-size:16px;letter-spacing:2px}
+.level .stars .off{color:var(--line)}
+.level .best{font-size:12.5px;color:var(--muted)}
+.mini-modes{display:grid;gap:16px;margin-top:26px}
+@media(min-width:700px){.mini-modes{grid-template-columns:1fr 1fr}}
+.mini{padding:20px 22px;text-align:left;width:100%}
+.mini:hover{border-color:var(--navy)}
+.mini h3{margin:0 0 5px;font-family:var(--serif);font-size:18px;font-weight:700;color:var(--navy)}
+.mini p{margin:0;font-size:14.5px;color:var(--muted)}
+.mini .go{margin-top:10px;display:inline-block;font-weight:700;color:var(--navy);font-size:14.5px}
+
+/* ---------- player ---------- */
+.player{max-width:740px;margin:0 auto;padding-top:26px}
+.player-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back-btn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:7px 16px;min-height:40px;color:var(--muted)}
+.back-btn:hover{color:var(--navy);border-color:var(--navy)}
+.hearts{font-size:16px;letter-spacing:3px;color:var(--bad)}
+.hearts .off{color:var(--line)}
+.combo{margin-left:auto;font-weight:700;color:var(--gold);font-size:14.5px}
+.stage{padding:28px 30px}
+@media(max-width:600px){.stage{padding:22px 18px}}
+.stage .kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.16em}
+.stage h2{margin:6px 0 8px;font-family:var(--serif);font-size:clamp(23px,5.4vw,30px);font-weight:700;color:var(--navy);line-height:1.4}
+.hook-box{background:var(--navy-soft);border-radius:6px;padding:16px 19px;font-size:15.5px;margin:16px 0}
+.hook-box p{margin:6px 0}
+.hook-box .en{font-weight:700;font-size:18px;color:var(--navy)}
+.retry-tag{display:inline-block;background:var(--bad-bg);color:var(--bad);border-radius:4px;padding:1px 10px;font-size:12.5px;font-weight:700;margin-left:8px;vertical-align:middle;letter-spacing:.05em}
+.build-slot{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;border:1px dashed var(--line);border-radius:6px;padding:10px;align-items:center;background:var(--paper2)}
+.build-slot .hint{color:var(--muted);font-size:14px;padding:0 6px}
+.chunk{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:9px 17px;font-family:var(--en-serif);font-weight:700;font-size:20px;min-height:48px;color:var(--navy)}
+.chunk:hover{border-color:var(--navy)}
+.chunk:active{transform:translateY(1px)}
+.chunk.placed{background:#173a5e;border-color:#173a5e;color:#fff}
+.chunk.used{opacity:.25;pointer-events:none}
+.chunk-tray{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.result-stars{font-size:36px;letter-spacing:10px;color:var(--gold);text-align:center;margin:8px 0}
+.result-stars .off{color:var(--line)}
+
+/* ---------- flashcards ---------- */
+.deck-bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.deck-bar button{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:8px 16px;min-height:42px;color:var(--muted)}
+.deck-bar button:hover{color:var(--navy);border-color:var(--navy)}
+.deck-bar button.on{background:#173a5e;color:#fff;border-color:#173a5e;font-weight:700}
+.flash-wrap{max-width:660px;margin:0 auto}
+.flash{position:relative;height:350px;perspective:1200px;cursor:pointer}
+.flash-inner{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:6px;padding:28px 26px;overflow:auto;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--paper)}
+.face.front{background:var(--paper2)}
+.face.back{transform:rotateY(180deg);text-align:left;justify-content:flex-start}
+.face .cat{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.2em}
+.face .form{font-family:var(--serif);font-weight:700;font-size:clamp(36px,9vw,52px);line-height:1.25;margin:10px 0;color:var(--navy)}
+.face .tap{color:var(--muted);font-size:14px}
+.face .mean{font-family:var(--serif);font-weight:700;font-size:20px;margin:6px 0 10px;color:var(--navy)}
+.face .ex{font-size:15.5px;margin:6px 0}
+.face .ex b{font-family:var(--en-serif);font-size:17.5px;color:var(--navy)}
+.face .tip{background:var(--navy-soft);border-radius:6px;padding:12px 15px;font-size:14.5px;margin-top:12px}
+.grade-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.grade{border:1px solid var(--line);border-radius:6px;padding:13px 6px;font-weight:700;font-size:15.5px;min-height:52px;background:var(--paper)}
+.grade.no{color:var(--bad)} .grade.mid{color:var(--gold)} .grade.yes{color:var(--good)}
+.grade:hover{border-color:currentColor}
+.grade:active{transform:translateY(1px)}
+.flash-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:8px}
+
+/* ---------- match game ---------- */
+.match-wrap{max-width:740px;margin:0 auto}
+.match-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px 16px;margin-top:16px}
+.match-col{display:grid;gap:11px;align-content:start}
+.mtile{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:13px 15px;font-size:15.5px;min-height:56px;text-align:center;transition:border-color .15s,background .15s}
+.mtile.en{font-family:var(--en-serif);font-weight:700;font-size:20px;color:var(--navy)}
+.mtile:hover{border-color:var(--navy)}
+.mtile.sel{border-color:var(--navy);background:var(--navy-soft)}
+.mtile.done{background:var(--good-bg);border-color:var(--good);color:var(--good);opacity:.55;pointer-events:none}
+.mtile.shake{animation:shake .35s;border-color:var(--bad);background:var(--bad-bg)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;display:flex;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(23,58,94,.16);max-width:calc(100vw - 20px);overflow:hidden}
+.bottomnav button{border:none;border-top:2px solid transparent;background:transparent;padding:11px 22px;font-size:15.5px;color:var(--muted);min-height:48px;white-space:nowrap}
+@media(max-width:430px){.bottomnav button{padding:11px 15px;font-size:15px}}
+.bottomnav button:hover{color:var(--navy)}
+.bottomnav button.on{color:var(--navy);font-weight:700;border-top-color:var(--navy);background:var(--navy-soft)}
+
+body.playing .topbar{display:none}
+@media(max-width:560px){
+  .stats{gap:12px;font-size:13.5px}
+  .level{gap:13px;padding:16px 2px}
+  .level .node{min-width:54px;font-size:16.5px;padding:8px 4px}
+  .level .info h3{font-size:17px}
+  .level .stars{font-size:14px;letter-spacing:1px}
+  .opt{min-height:50px;padding:11px 15px}
+  .masthead{padding-top:34px}
+  .mast-sub{letter-spacing:.14em;font-size:13.5px}
+}
+::selection{background:#cfe0ef;color:#173a5e}
+html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="stats">
+    <span class="stat"><span class="ic">✦</span> XP <span id="statXp">0</span></span>
+    <span class="stat"><span class="ic">★</span> <span id="statStars">0</span> / 18</span>
+    <span class="stat"><span class="heart">♥</span> <span id="statHearts">5</span></span>
+  </div>
+  <button class="theme-btn" id="themeBtn" type="button">夜间护眼</button>
+</div>
+
+<main>
+<!-- ============ 闯关 ============ -->
+<div class="view" id="view-play">
+  <div id="mapHome">
+    <header class="greet">
+      <h1>闯关练习</h1>
+      <p>不用看长文。每关先花 <b>20 秒</b>看一个钩子，再答 <b>8 道小题</b>——选一选、拼一拼。答错的题会自动排到最后<b>再练一次</b>，答对才算过关。</p>
+      <div class="row">
+        <button class="btn" id="startNext" type="button">开始第 1 关</button>
+        <button class="btn ghost" data-goto="cards" type="button">先翻闪卡热身</button>
+      </div>
+    </header>
+    <div class="path" id="levelPath"></div>
+    <div class="mini-modes">
+      <button class="card mini" data-goto="cards" type="button">
+        <h3>闪卡练习</h3>
+        <p>点一下翻面看意思和钩子，认识 / 模糊 / 不认识自己打分，一张一张过，不用读整页。</p>
+        <span class="go">去翻卡 →</span>
+      </button>
+      <button class="card mini" data-goto="match" type="button">
+        <h3>配对练习</h3>
+        <p>把词缀和它的意思配成一对，配对成功就消除。手快眼快，越玩越熟。</p>
+        <span class="go">去配对 →</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="player" id="player" hidden>
+    <div class="player-top">
+      <button class="back-btn" id="backMap" type="button">← 关卡列表</button>
+      <span class="hearts" id="pHearts" aria-label="爱心"></span>
+      <span class="combo" id="pCombo"></span>
+    </div>
+    <div class="progress"><i id="pBar"></i></div>
+    <div class="card stage" id="stage"></div>
+  </div>
+</div>
+
+<!-- ============ 闪卡 ============ -->
+<div class="view" id="view-cards">
+  <div class="flash-wrap">
+    <h2 class="sec-title">闪卡练习</h2>
+    <p class="sec-sub">先自己想意思，点卡片翻面验证。打完分自动下一张。</p>
+    <div class="deck-bar" id="deckBar">
+      <button type="button" data-deck="confuse" class="on">易混词缀</button>
+      <button type="button" data-deck="roots">高频词根</button>
+      <button type="button" data-deck="common">常用词缀</button>
+      <button type="button" id="shuffleDeck">洗牌</button>
+    </div>
+    <div class="flash" id="flash" role="button" tabindex="0" aria-label="闪卡，点按翻面">
+      <div class="flash-inner">
+        <div class="face front">
+          <div class="cat" id="fCat"></div>
+          <div class="form" id="fForm"></div>
+          <div class="tap">想一想它是什么意思 · 点卡片翻面</div>
+        </div>
+        <div class="face back">
+          <div class="cat" id="fCat2"></div>
+          <div class="mean" id="fMean"></div>
+          <p class="ex" id="fEx"></p>
+          <div class="tip" id="fTip"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grade-row">
+      <button class="grade no" data-grade="no" type="button">不认识</button>
+      <button class="grade mid" data-grade="mid" type="button">有点模糊</button>
+      <button class="grade yes" data-grade="yes" type="button">认识 ✓</button>
+    </div>
+    <div class="flash-meta">
+      <span id="fProg"></span>
+      <span id="fScore"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配对 ============ -->
+<div class="view" id="view-match">
+  <div class="match-wrap">
+    <h2 class="sec-title">配对练习</h2>
+    <p class="sec-sub">先点左边一个词缀，再点右边它的意思。配对成功就消除，全部消完过关。</p>
+    <div class="flash-meta" style="margin-top:10px">
+      <span id="mProg"></span><span id="mMoves"></span>
+    </div>
+    <div class="match-grid">
+      <div class="match-col" id="mLeft"></div>
+      <div class="match-col" id="mRight"></div>
+    </div>
+    <div class="feedback" id="mFeedback" aria-live="polite"></div>
+    <div class="stage-btns">
+      <button class="btn" id="mNext" type="button" hidden>下一轮</button>
+      <button class="btn ghost" id="mRestart" type="button">换一组</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 速查字典 ============ -->
+<div class="view active" id="view-dict">
+
+<header class="masthead">
+  <div class="mast-en">IELTS Vocabulary</div>
+  <p class="mast-sub">常见前缀 · 后缀 · 词根 ｜ 中英双语学习手册</p>
+  <div class="mast-rule"></div>
+  <h1>易混淆词根词缀</h1>
+  <p class="sub">每一组都按同一顺序排：<b>构词成分 → 核心含义 → 常见例词 → 怎么记</b>。不用通读——背词时拼写拿不准，或闯关卡住了，来这里搜一下、瞄一眼判断方法就走。</p>
+</header>
+
+<div class="group">
+  <div class="group-title"><h3>先记住三条</h3></div>
+  <div class="tbl-wrap"><table class="hand">
+    <thead><tr><th>构词成分</th><th>核心含义</th><th>常见例词</th><th>怎么记</th></tr></thead>
+    <tbody>
+      <tr data-searchable>
+        <td class="c-form"><span class="form">-er / -or / -ar</span><span class="tag">做事的人</span></td>
+        <td class="c-mean">名词：做某事的人或工具</td>
+        <td class="c-ex"><b>teacher</b> 老师、<b>interpreter</b> 口译员、<b>actor</b> 演员、<b>burglar</b> 夜盗</td>
+        <td class="c-tip">拿不准就写 <b>-er</b>（默认款）；正式职业、拉丁词根用 <b>-or</b>；<b>-ar</b> 只有一小串名单，单独记。</td>
+      </tr>
+      <tr data-searchable>
+        <td class="c-form"><span class="form">pre- / pro- / per-</span><span class="tag">方向前缀</span></td>
+        <td class="c-mean">之前 / 向前·支持 / 贯穿·完全</td>
+        <td class="c-ex"><b>preview</b> 预览、<b>progress</b> 进步、<b>permit</b> 允许</td>
+        <td class="c-tip"><b>pre 看时间</b>（之前）、<b>pro 看方向</b>（向前 / 支持）、<b>per 看穿透</b>（贯穿 / 完全）。</td>
+      </tr>
+      <tr data-searchable>
+        <td class="c-form"><span class="form">com- / con-</span><span class="tag">一起</span></td>
+        <td class="c-mean">一起、共同</td>
+        <td class="c-ex"><b>combine</b> 结合、<b>compete</b> 竞争、<b>connect</b> 连接、<b>conservation</b> 保护</td>
+        <td class="c-tip">后面跟 <b>b / m / p</b> 用 com-，其他多用 con-——嘴唇要闭合的音前面用 m。</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <div class="howto"><span>用法就一条：别通读，卡住就搜，瞄一眼就走。</span>
+    <button class="btn small" data-goto="play" type="button">学完去闯关</button>
+    <button class="btn ghost small" data-goto="cards" type="button">翻闪卡</button>
+  </div>
+</div>
+
+<div class="sticky">
+  <div class="searchrow">
+    <input id="search" type="search" placeholder="搜词缀 / 单词 / 中文，如：burglar、一起、-tion" aria-label="搜索词根词缀">
+    <button id="clearSearch" type="button">清除</button>
+  </div>
+  <p id="searchMsg" aria-live="polite"></p>
+  <nav class="chips" aria-label="章节导航">
+    <a class="hot" href="#prefix">易混前缀</a>
+    <a class="hot" href="#suffix">易混后缀</a>
+    <a href="#roots">高频词根</a>
+    <a href="#common">常用词缀</a>
+    <a href="#spelling">常见易错拼写</a>
+    <a href="#cheat">一页速查</a>
+    <a href="#quiz">自测 24 题</a>
+  </nav>
+</div>
+
+<section class="dict-sec" id="prefix">
+  <div class="sec-head"><div class="badge">第一章</div><h2>易混前缀｜方向与关系</h2></div>
+  <p class="sec-desc">前缀决定<b>方向和关系</b>。最容易错的几组，本质是同一个意思换了长相（com/con、in/im），或者长得像意思完全不同（pre/pro/per）。</p>
+  <div id="prefixGroups"></div>
+</section>
+
+<section class="dict-sec" id="suffix">
+  <div class="sec-head"><div class="badge">第二章</div><h2>易混后缀｜词性与拼写结尾</h2></div>
+  <p class="sec-desc">后缀决定<b>词性和拼写结尾</b>，也是拼写最容易丢分的地方。每组都给了判断顺序——先走默认款，再看例外名单。</p>
+  <div id="suffixGroups"></div>
+</section>
+
+<section class="dict-sec" id="roots">
+  <div class="sec-head"><div class="badge">第三章</div><h2>高频词根｜60 个</h2></div>
+  <p class="sec-desc">词根是单词的<b>心脏</b>。认识一个根，一串词都能猜。每个根配一句钩子 + 一组词族，背词时先拆：<b>前缀 + 词根 + 后缀</b>。</p>
+  <div id="rootGrid"></div>
+  <div class="card spell" style="margin-top:16px" data-searchable>
+    <h4>拆词练一练（先自己拆，再看答案）</h4>
+    <div class="pair">
+      <span><b>transport</b> = trans 跨越 + port 携带 → 运输</span>
+      <span><b>predict</b> = pre 提前 + dict 说 → 预言</span>
+      <span><b>inspect</b> = in 向内 + spect 看 → 检查</span>
+      <span><b>export</b> = ex 向外 + port 携带 → 出口</span>
+      <span><b>construct</b> = con 一起 + struct 建造 → 建造</span>
+      <span><b>describe</b> = de 向下 + scrib 写 → 描述</span>
+      <span><b>aquarium</b> = aqua 水 + -arium 场所 → 水族馆</span>
+      <span><b>biology</b> = bio 生命 + logy 学科 → 生物学</span>
+    </div>
+  </div>
+</section>
+
+<section class="dict-sec" id="common">
+  <div class="sec-head"><div class="badge">第四章</div><h2>常用词缀｜不混但高频</h2></div>
+  <p class="sec-desc">这部分不用纠结拼写，<b>认意思</b>就行：前缀按意思分组，后缀按词性分组。阅读里见到生词，先认前缀后缀，意思猜个八九不离十。</p>
+  <div id="commonGroups"></div>
+</section>
+
+<section class="dict-sec" id="spelling">
+  <div class="sec-head"><div class="badge">第五章</div><h2>常见易错拼写</h2></div>
+  <p class="sec-desc">耳朵听不出来、只能靠规则记的，都收在这里。<b>metallurgy</b> 你已经掌握了，卡片留着随时复习。</p>
+  <div class="spell-grid" id="spellGrid"></div>
+</section>
+
+<section class="dict-sec" id="cheat">
+  <div class="sec-head"><div class="badge">第六章</div><h2>一页速查表</h2></div>
+  <p class="sec-desc">背词卡住时，<b>30 秒定位</b>。建议截图存手机，地铁上也能瞄一眼。</p>
+  <div class="tbl-wrap" data-searchable>
+    <table class="hand cheat">
+      <thead><tr><th>卡住的地方</th><th>先想这句</th><th>例子</th></tr></thead>
+      <tbody id="cheatBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="dict-sec" id="quiz">
+  <div class="sec-head"><div class="badge">第七章</div><h2>自测｜24 题复习练习</h2></div>
+  <p class="sec-desc">专考这几个常见易错点，<b>无提示、拼写算分</b>。选完立刻判，错题最后集中复盘（带中文翻译和解析）。</p>
+  <div class="card quiz-card">
+    <div class="quiz-top">
+      <span class="qnum" id="qNum">第 1 / 24 题</span>
+      <span class="score" id="qScore">得分 0</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <p class="qtext" id="qText"></p>
+    <p class="qtrans" id="qTrans"></p>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFeedback" aria-live="polite"></div>
+    <div class="quiz-btns">
+      <button class="btn" id="qNext" type="button" hidden>下一题</button>
+      <button class="btn ghost" id="qRestart" type="button">重新开始</button>
+    </div>
+    <div class="result" id="qResult"></div>
+  </div>
+</section>
+
+<footer>
+  查一次 · 错一次 · 再查一次 —— 三次就长脑子里了
+</footer>
+</div>
+</main>
+<nav class="bottomnav" aria-label="主导航">
+  <button type="button" data-view="dict" class="on">手册</button>
+  <button type="button" data-view="play">闯关</button>
+  <button type="button" data-view="cards">闪卡</button>
+  <button type="button" data-view="match">配对</button>
+</nav>
+</div>
+<script>
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function affixRow(item){
+  var tag=item.tag?'<span class="tag">'+esc(item.tag)+'</span>':"";
+  return '<tr data-searchable>'+
+    '<td class="c-form"><span class="form">'+esc(item.form)+'</span>'+tag+'</td>'+
+    '<td class="c-mean">'+esc(item.mean)+'</td>'+
+    '<td class="c-ex">'+item.ex+'</td>'+
+    '<td class="c-tip">'+(item.tip||"")+'</td></tr>';
+}
+function handTable(heads,rowsHtml){
+  return '<div class="tbl-wrap"><table class="hand"><thead><tr>'+
+    heads.map(function(h){return "<th>"+h+"</th>";}).join("")+
+    '</tr></thead><tbody>'+rowsHtml+'</tbody></table></div>';
+}
+function renderGroups(elId,groups){
+  var html="";
+  groups.forEach(function(g){
+    html+='<div class="group"><div class="group-title"><h3>'+esc(g.title)+'</h3>'+
+      (g.hook?'<span class="hook">'+esc(g.hook)+'</span>':"")+'</div>'+
+      handTable(["构词成分","核心含义","常见例词","怎么记"],g.items.map(affixRow).join(""))+
+      '</div>';
+  });
+  document.getElementById(elId).innerHTML=html;
+}
+
+/* ---------- 易混前缀 ---------- */
+var PREFIX_GROUPS=[
+{title:"pre- / pro- / per- / pri- —— 你点名的最易混一组",hook:"pre 看时间 · pro 看方向 · per 看穿透 · pri 看排名",items:[
+ {form:"pre-",mean:"在……之前（时间）",tag:"看时间",ex:"<b>preview</b> 预览、<b>prepare</b> 准备（提前备好）、<b>predict</b> 预言、<b>preservation</b> 保存（提前护住）、<b>previous</b> 以前的",tip:"pre = before。凡是“提前、先”做的事，都是 pre-。preview 是提前看，prepare 是提前备。"},
+ {form:"pro-",mean:"向前 / 支持 / 代替",tag:"看方向",ex:"<b>progress</b> 进步（向前走）、<b>promote</b> 促进/晋升、<b>protect</b> 保护（挡在前面）、<b>pronoun</b> 代词（代替名词）、<b>propose</b> 提议（向前摆出来）",tip:"pro 的 o 像个轮子往前滚。progress、promote 都是“往前推”。支持义：pro- + 名词 = 赞成，如 pro-choice。"},
+ {form:"per-",mean:"贯穿 / 完全 / 每",tag:"看穿透",ex:"<b>perfect</b> 完美（完全做成）、<b>permit</b> 允许（放行穿过）、<b>persist</b> 坚持（贯穿到底）、<b>permanent</b> 永久的、<b>percent</b> 百分之（每一百）",tip:"per 像一根针穿透到底：permit 是让你穿过去，perfect 是做到完全。per day = 每一天。"},
+ {form:"pri- / prim-",mean:"第一 / 首要",tag:"看排名",ex:"<b>primary</b> 主要的/初级的、<b>principal</b> 校长/主要的、<b>priority</b> 优先事项、<b>primitive</b> 原始的",tip:"pri = 第一名。primary school 小学（第一阶段），priority 是排第一的事。注意 principal（校长）≠ principle（原则）。"}
+]},
+{title:"com- / con- / co- / col- / cor- —— 同一个“一起”的五种长相",hook:"拼写只看下一个字母",items:[
+ {form:"com-",mean:"一起（后跟 b / m / p）",tag:"你总错的",ex:"<b>combine</b> 结合、<b>compete</b> 竞争（一起争）、<b>community</b> 社区、<b>company</b> 公司/陪伴、<b>comfort</b> 舒适",tip:"b、m、p 都要闭嘴唇发音，前面就用同样闭嘴的 m。com- + b/m/p，嘴型顺。"},
+ {form:"con-",mean:"一起（其他字母前）",tag:"你总错的",ex:"<b>connect</b> 连接、<b>conservation</b> 保护（一起守住）、<b>consist</b> 组成、<b>contact</b> 接触、<b>consultant</b> 顾问",tip:"不是 b/m/p 就用 con-。conservation 你已经钉住了：con 一起 + serv 守 + ation。"},
+ {form:"co-",mean:"共同（后跟元音 / h / w）",ex:"<b>cooperate</b> 合作、<b>coexist</b> 共存、<b>co-worker</b> 同事、<b>coordinate</b> 协调",tip:"co- 最短，后面常跟元音。cooperate = co 一起 + operate 做事 = 合作。"},
+ {form:"col- / cor-",mean:"一起（后跟 l / r 时同化）",ex:"<b>collect</b> 收集、<b>collapse</b> 倒塌、<b>correct</b> 正确的（一起拉直）、<b>correspond</b> 对应/通信",tip:"后面是 l 就变 col-，是 r 就变 cor-，为了读起来顺口。collect = 一起收，correct = 一起改直。"}
+]},
+{title:"in- / im- / il- / ir- —— 两个意思，一套变形",hook:"否定 or 向内，看词义；拼写看下一个字母",items:[
+ {form:"in-",mean:"不 / 向内",ex:"否定：<b>incorrect</b> 不正确的、<b>invisible</b> 看不见的；向内：<b>include</b> 包括（关进来）、<b>income</b> 收入（进来的钱）",tip:"in- 有两个意思：invisible 是“不”，include 是“向内”。靠整词意思判断，别硬套。"},
+ {form:"im-",mean:"不 / 向内（后跟 b / m / p）",ex:"<b>impossible</b> 不可能的、<b>impatient</b> 没耐心的、<b>import</b> 进口（向内运）、<b>improve</b> 改进",tip:"和 com- 同一规则：b/m/p 前用 m。impossible、impatient 都是 p 前用 im-。"},
+ {form:"il- / ir-",mean:"不（后跟 l / r）",ex:"<b>illegal</b> 非法的、<b>illogical</b> 不合逻辑的、<b>irregular</b> 不规则的、<b>irresponsible</b> 不负责任的",tip:"l 前变 il-，r 前变 ir-。illegal 双 l，irregular 双 r——前缀的尾巴和词根头同化了。"},
+ {form:"en- / em-",mean:"使…… / 放进",ex:"<b>enable</b> 使能够、<b>enlarge</b> 扩大、<b>encourage</b> 鼓励（把勇气放进去）、<b>employ</b> 雇用",tip:"en- 是“使变成”：enable = 使能够，enlarge = 使变大。b/m/p 前变 em-：embrace 拥抱。"}
+]},
+{title:"方向对 —— 成对记，永不混",hook:"反义词前缀一起背",items:[
+ {form:"sub- / super-",mean:"在下面 / 在上面、超过",ex:"<b>subway</b> 地铁（地下走）、<b>subtitle</b> 字幕（在下面）；<b>supermarket</b> 超市、<b>superior</b> 优越的",tip:"sub 在下（subway 你天天坐），super 在上（superman 超人飞在天上）。"},
+ {form:"inter- / intra- / intro-",mean:"在……之间 / 在内部 / 向内",ex:"<b>international</b> 国际的（国家之间）、<b>internet</b> 互联网；<b>intranet</b> 内联网；<b>introduce</b> 介绍（引进）",tip:"inter 是“之间”（internet 连接全世界），intra 是“内部”（intranet 只有公司内）。差一个字母，范围天差地别。"},
+ {form:"anti- / ante-",mean:"反对 / 在……之前",ex:"<b>antivirus</b> 杀毒的、<b>antibiotic</b> 抗生素；<b>ancestor</b> 祖先（在前面的人）、<b>anticipate</b> 预期",tip:"anti 的 i 像盾牌挡在前面“反对”；ante 是“之前”，ancestor 是走在你前面的人。"},
+ {form:"hyper- / hypo-",mean:"过高 / 过低",ex:"<b>hyperactive</b> 过度活跃的、<b>hypertension</b> 高血压；<b>hypothesis</b> 假设、<b>hypothermia</b> 低体温",tip:"hyper 往上冲（hyperactive 停不下来），hypo 往下沉。hypothesis 是“放在下面待验证”的想法。"},
+ {form:"ex- / extra-",mean:"向外 / 以外、额外",ex:"<b>export</b> 出口、<b>exit</b> 出口、<b>exclude</b> 排除；<b>extraordinary</b> 非凡的（超出普通）、<b>extracurricular</b> 课外的",tip:"ex 是往外走（exit），extra 是“多出来的”（extra 额外）。ex- 还能表示“前任”：ex-boyfriend。"},
+ {form:"de- / dis- / dif-",mean:"向下、去除 / 分开、否定",ex:"<b>decrease</b> 减少、<b>destroy</b> 破坏；<b>disappear</b> 消失、<b>disagree</b> 不同意；<b>different</b> 不同的、<b>difficult</b> 困难的",tip:"de 往下（decrease），dis 分开/否定（disagree）。dis- 在 f 前变 dif-：different、difficult 都是双 f。"}
+]},
+{title:"ad- 的变形家族 —— “朝向”的一串马甲",hook:"尾巴跟词根头同化，双写字母就是它",items:[
+ {form:"ad- → ac- / af- / ag- / al-",mean:"朝向、去往",ex:"<b>accept</b> 接受、<b>access</b> 进入、<b>affect</b> 影响、<b>allow</b> 允许、<b>administration</b> 行政（朝向管理）",tip:"看到双写辅音开头（cc、ff、ll），多半是 ad- 变的。administration 你错过一次：ad + ministr 管理 + ation。"},
+ {form:"ad- → an- / ap- / ar- / as- / at-",mean:"朝向、去往",ex:"<b>announce</b> 宣布、<b>apply</b> 申请、<b>arrive</b> 到达、<b>assist</b> 帮助、<b>attend</b> 出席、<b>attract</b> 吸引",tip:"apply、arrive、attend 都是“朝向”：apply 朝向职位申请，arrive 朝向岸边到达。双写字母 = ad- 的马甲。"},
+ {form:"ob- → oc- / of- / op-",mean:"对着、迎面",ex:"<b>occur</b> 发生、<b>offer</b> 提供、<b>opposite</b> 相反的、<b>object</b> 物体/反对",tip:"ob- 也是同化大户：occur 双 c、offer 双 f、opposite 双 p。看到双写，先想“前缀同化”。"},
+ {form:"re- / retro-",mean:"再次、向后 / 向后、复古",ex:"<b>review</b> 复习（再看）、<b>return</b> 返回、<b>recycle</b> 回收；<b>retro</b> 复古的、<b>retrospect</b> 回顾",tip:"re 是最友好的前缀：review 再看一遍就是复习。retro 多了 tro，专管“往回看、复古”。"}
+]}
+];
+renderGroups("prefixGroups",PREFIX_GROUPS);
+
+/* ---------- 易混后缀 ---------- */
+var SUFFIX_GROUPS=[
+{title:"-er / -or / -ar —— 你点名的易错拼写",hook:"默认 -er → 正式职业 -or → 名单 -ar",items:[
+ {form:"-er",mean:"做……的人 / 工具（默认款）",tag:"拿不准写它",ex:"<b>teacher</b> 老师、<b>interpreter</b> 口译员（你写错过 interpretor）、<b>writer</b> 作家、<b>computer</b> 电脑、<b>cooker</b> 炊具",tip:"动词 + er = 做这事的人或工具。interpreter = interpret + er，动词直接加 er，不变形。拿不准先写 -er，胜率最高。"},
+ {form:"-or",mean:"做……的人 / 机器（拉丁词根）",tag:"正式职业",ex:"<b>actor</b> 演员、<b>director</b> 导演、<b>doctor</b> 医生、<b>professor</b> 教授、<b>calculator</b> 计算器、<b>elevator</b> 电梯",tip:"-or 多是正式职业和机器，词根常以 -ate / -ct 结尾：act→actor、direct→director、calculate→calculator。"},
+ {form:"-ar",mean:"做……的人（少数派名单）",tag:"单独记名单",ex:"<b>burglar</b> 夜盗（你写错过 burgler）、<b>liar</b> 说谎者、<b>beggar</b> 乞丐、<b>scholar</b> 学者、<b>registrar</b> 注册员",tip:"-ar 只有这一小串：burglar、liar、beggar、scholar、registrar。编一句：夜盗 burglar 是个 liar，装成 beggar 骗 scholar。"},
+ {form:"-ee / -ist / -ian",mean:"被……的人 / 专业人士 / 属于……的人",ex:"<b>employee</b> 雇员（被雇的）、<b>trainee</b> 学员；<b>artist</b> 艺术家、<b>scientist</b> 科学家；<b>musician</b> 音乐家、<b>librarian</b> 图书管理员",tip:"-er 是主动做事的人，-ee 是被动承受的人：employer 雇主 vs employee 雇员。-ist 是“搞这一行的人”。"}
+]},
+{title:"-able / -ible —— 能不能，拼哪个",hook:"完整动词加 -able；残缺词根加 -ible",items:[
+ {form:"-able",mean:"能……的、值得……的",ex:"<b>comfortable</b> 舒适的、<b>available</b> 可获得的、<b>reliable</b> 可靠的、<b>acceptable</b> 可接受的、<b>knowledgeable</b> 知识渊博的",tip:"能独立成词的动词 + able：comfort→comfortable，accept→acceptable。去掉 -able 还剩完整单词，就用 -able。"},
+ {form:"-ible",mean:"能……的（拉丁残缺词根）",ex:"<b>possible</b> 可能的、<b>visible</b> 看得见的、<b>responsible</b> 负责的、<b>flexible</b> 灵活的、<b>terrible</b> 糟糕的",tip:"去掉 -ible 剩下的不是完整单词（poss-、vis-、respons-），就用 -ible。这类词数量少，见到就整词记。"}
+]},
+{title:"-ant / -ent 与 -ance / -ence",hook:"看词根尾巴：-ate 变 -ant，其他多 -ent",items:[
+ {form:"-ant / -ance",mean:"……的人/的；状态、行为",ex:"<b>assistant</b> 助手、<b>important</b> 重要的、<b>distance</b> 距离、<b>assistance</b> 帮助、<b>performance</b> 表演",tip:"动词以 -ate 结尾或词根有 a 的感觉，用 -ant/-ance：assist→assistant→assistance 一家亲。"},
+ {form:"-ent / -ence",mean:"……的人/的；状态、行为",ex:"<b>student</b> 学生、<b>different</b> 不同的、<b>difference</b> 差别、<b>existence</b> 存在、<b>evidence</b> 证据",tip:"-ent/-ence 是另一家：different→difference，exist→existence。形容词和名词同家族，记一对赚一对。"}
+]},
+{title:"-ary / -ery / -ory",hook:"-ary 形容词 · -ery 场所/行业 · -ory 场所/形容词",items:[
+ {form:"-ary",mean:"……的；……的人/物",ex:"<b>necessary</b> 必要的、<b>ordinary</b> 普通的、<b>library</b> 图书馆、<b>secretary</b> 秘书、<b>dictionary</b> 词典",tip:"-ary 结尾多是形容词：necessary、ordinary。library、dictionary 是“装东西的地方”例外整记。"},
+ {form:"-ery",mean:"场所 / 行业 / 行为",ex:"<b>bakery</b> 面包房、<b>factory</b> 工厂（-ory）、<b>robbery</b> 抢劫、<b>machinery</b> 机器（总称）",tip:"-ery 常是“做事的场所或行为”：bakery 烘焙的地方，robbery 抢劫行为。"},
+ {form:"-ory",mean:"场所；……的",ex:"<b>laboratory</b> 实验室、<b>dormitory</b> 宿舍、<b>history</b> 历史、<b>satisfactory</b> 令人满意的、<b>compulsory</b> 强制的",tip:"-ory 场所三件套：laboratory、dormitory、factory。作形容词时偏正式：compulsory education 义务教育。"}
+]},
+{title:"-tion / -sion / -cion —— 名词结尾易混组",hook:"看动词尾巴：-t/-te 变 -tion，-d/-s 变 -sion",items:[
+ {form:"-tion",mean:"行为、状态（名词）",tag:"最常见",ex:"<b>education</b> 教育、<b>information</b> 信息、<b>pollution</b> 污染、<b>conservation</b> 保护、<b>administration</b> 行政",tip:"动词以 -t / -te 结尾，名词用 -tion：educate→education，pollute→pollution。拿不准先想 -tion。"},
+ {form:"-sion",mean:"行为、状态（名词）",ex:"<b>decision</b> 决定（decide）、<b>discussion</b> 讨论（discuss）、<b>television</b> 电视、<b>conclusion</b> 结论、<b>expression</b> 表达",tip:"动词以 -d / -de / -s 结尾，名词用 -sion：decide→decision，discuss→discussion。-ssion 双 s 别漏。"},
+ {form:"-cian / -tian",mean:"……的人（职业）",ex:"<b>musician</b> 音乐家、<b>politician</b> 政客、<b>technician</b> 技术员、<b>electrician</b> 电工",tip:"职业名词用 -cian 不用 -tion：music→musician。读音都是“申”，拼写看是不是人。"}
+]},
+{title:"-ous / -ious / -eous 与 -al / -el / -le",hook:"-ous 是形容词标配；-le 结尾读“了”",items:[
+ {form:"-ous / -ious",mean:"充满……的",ex:"<b>dangerous</b> 危险的、<b>famous</b> 著名的、<b>various</b> 各种各样的、<b>serious</b> 严肃的、<b>curious</b> 好奇的",tip:"名词 + ous = 形容词：danger→dangerous。词根以 i 结尾感觉的用 -ious：various、serious 整词记。"},
+ {form:"-al / -el / -le",mean:"……的；小东西",ex:"<b>natural</b> 自然的、<b>cultural</b> 文化的；<b>hotel</b> 酒店、<b>model</b> 模型；<b>table</b> 桌子、<b>possible</b> 可能的、<b>people</b> 人们",tip:"形容词结尾用 -al（natural）。-le 结尾读轻声“了”：table、people。-el 的词少：hotel、model、level。"}
+]},
+{title:"-ic / -ical 与 -ize / -ise",hook:"-ic 更短更硬；英式 -ise 美式 -ize",items:[
+ {form:"-ic / -ical",mean:"……的（学科/性质）",ex:"<b>economic</b> 经济的、<b>economical</b> 节约的；<b>historic</b> 有历史意义的、<b>historical</b> 历史的；<b>classic</b> 经典的、<b>classical</b> 古典的",tip:"这几对意思不同，雅思爱考：economic 经济的 vs economical 省钱的；historic 有历史意义 vs historical 与历史有关。"},
+ {form:"-ize / -ise / -yze",mean:"使……化（动词）",ex:"<b>organize/organise</b> 组织、<b>recognize/recognise</b> 认出、<b>analyze/analyse</b> 分析、<b>apologize</b> 道歉",tip:"雅思英式拼写偏好 -ise，但 -ize 也不扣分，关键是全篇统一。analyze 是美式，analyse 是英式。"}
+]},
+{title:"-ful / -less 与名词后缀一家亲",hook:"-ful 充满 · -less 没有",items:[
+ {form:"-ful / -less",mean:"充满……的 / 没有……的",ex:"<b>careful</b> 小心的、<b>careless</b> 粗心的、<b>useful</b> 有用的、<b>useless</b> 无用的、<b>hopeless</b> 无望的",tip:"注意 -ful 只有一个 l（careful 不是 carefull），-less 双 s。careful/careless 成对记。"},
+ {form:"-ness / -ity",mean:"状态、性质（名词）",ex:"<b>happiness</b> 幸福、<b>kindness</b> 善良；<b>ability</b> 能力、<b>activity</b> 活动、<b>humidity</b> 湿度（你错过的词）",tip:"形容词 + ness 最稳：happy→happiness（y 变 i）。-ity 多接拉丁词根：humid→humidity，active→activity。"},
+ {form:"-ment / -age / -ure",mean:"行为、结果（名词）",ex:"<b>development</b> 发展、<b>government</b> 政府；<b>wreckage</b> 残骸、<b>shortage</b> 短缺；<b>failure</b> 失败、<b>pressure</b> 压力",tip:"动词 + ment 直接加：develop→development。-age 常带“量/残余”感：wreckage、shortage、percentage。"},
+ {form:"-ship / -hood / -dom",mean:"身份、状态、领域",ex:"<b>fellowship</b> 奖学金/伙伴关系、<b>friendship</b> 友谊、<b>leadership</b> 领导力；<b>childhood</b> 童年；<b>freedom</b> 自由、<b>kingdom</b> 王国",tip:"fellowship 你已经掌握了：fellow 伙伴 + ship 状态。-hood 是人生阶段，-dom 是领域/状态。"}
+]}
+];
+renderGroups("suffixGroups",SUFFIX_GROUPS);
+
+/* ---------- 高频词根 ---------- */
+var ROOTS=[
+["spect","看","spectacle 眼镜/奇观","<b>inspect</b> 检查、<b>respect</b> 尊重（回头看）、<b>expect</b> 期待（向外看）、<b>perspective</b> 视角"],
+["dict","说","dictionary 词典","<b>predict</b> 预言、<b>dictate</b> 口述、<b>contradict</b> 反驳（对着说）"],
+["port","携带","airport 机场（运人的港）","<b>transport</b> 运输、<b>export</b> 出口、<b>import</b> 进口、<b>portable</b> 便携的"],
+["form","形状","uniform 制服（同一种形）","<b>inform</b> 通知、<b>transform</b> 转变、<b>format</b> 格式、<b>perform</b> 表演"],
+["struct","建造","structure 结构","<b>construct</b> 建造、<b>destroy</b> 破坏、<b>instruction</b> 指示"],
+["scrib / script","写","script 剧本","<b>describe</b> 描述、<b>subscribe</b> 订阅（在下面写名）、<b>prescribe</b> 开药方"],
+["duc / duct","引导","conductor 指挥/售票员","<b>introduce</b> 介绍、<b>produce</b> 生产、<b>reduce</b> 减少、<b>educate</b> 教育（引出来）"],
+["fac / fic / fect","做","factory 工厂","<b>affect</b> 影响、<b>effect</b> 效果、<b>efficient</b> 高效的、<b>benefit</b> 好处"],
+["mit / miss","送、派","mission 任务","<b>admit</b> 承认（放进来）、<b>permit</b> 允许、<b>submit</b> 提交、<b>transmit</b> 传输"],
+["pon / pos","放置","position 位置","<b>compose</b> 组成、<b>propose</b> 提议、<b>expose</b> 暴露、<b>opposite</b> 相反的"],
+["tract","拉","tractor 拖拉机","<b>attract</b> 吸引、<b>contract</b> 合同（拉到一起）、<b>extract</b> 提取"],
+["ven / vent","来","event 事件（来到面前的事）","<b>prevent</b> 预防（提前来挡）、<b>invent</b> 发明、<b>adventure</b> 冒险"],
+["vid / vis","看","video 视频","<b>visible</b> 看得见的、<b>vision</b> 视力、<b>evidence</b> 证据、<b>revise</b> 修订（再看）"],
+["aud","听","audio 音频","<b>audience</b> 观众/听众、<b>auditorium</b> 礼堂、<b>audible</b> 听得见的"],
+["graph / gram","写、画","photograph 照片","<b>geography</b> 地理、<b>program</b> 程序、<b>grammar</b> 语法"],
+["phon","声音","phone 电话","<b>microphone</b> 麦克风、<b>symphony</b> 交响乐（声音一起）"],
+["photo","光","photo 照片","<b>photography</b> 摄影、<b>photosynthesis</b> 光合作用"],
+["bio","生命","biology 生物学","<b>biography</b> 传记、<b>biodiversity</b> 生物多样性、<b>antibiotic</b> 抗生素"],
+["geo","地球","geography 地理","<b>geology</b> 地质学、<b>geometry</b> 几何"],
+["therm","热","thermometer 温度计","<b>thermal</b> 热的、<b>thermos</b> 保温瓶"],
+["chron","时间","chronic 慢性的（拖时间的）","<b>chronology</b> 年表、<b>synchronize</b> 同步"],
+["tele","远","telephone 远距离的声音","<b>television</b> 电视、<b>telescope</b> 望远镜"],
+["scope","看（仪器）","microscope 显微镜","<b>telescope</b> 望远镜、<b>scope</b> 范围"],
+["path","感受、疾病","sympathy 同情（一起感受）","<b>empathy</b> 共情、<b>pathology</b> 病理学"],
+["log / logy","说、学科","dialogue 对话","<b>biology</b> 生物学、<b>technology</b> 技术、<b>logic</b> 逻辑"],
+["phil","爱","philosophy 哲学（爱智慧）","<b>philanthropy</b> 慈善"],
+["phob","怕","phobia 恐惧症","<b>claustrophobia</b> 幽闭恐惧"],
+["demo","人民","democracy 民主","<b>demographic</b> 人口的、<b>epidemic</b> 流行病（在人群中）"],
+["cracy / crat","统治","democracy 民主制","<b>bureaucracy</b> 官僚、<b>aristocrat</b> 贵族"],
+["polis / polit","城市、政治","politics 政治","<b>metropolis</b> 大都市、<b>policy</b> 政策"],
+["urb","城市","urban 城市的","<b>suburb</b> 郊区（城市下面/边上）"],
+["civ","公民","civil 公民的/文明的","<b>citizen</b> 公民、<b>civilization</b> 文明"],
+["mort","死","mortal 会死的","<b>immortal</b> 不朽的、<b>mortality</b> 死亡率"],
+["viv / vit","活","vitamin 维生素（生命素）","<b>survive</b> 存活、<b>vital</b> 至关重要的、<b>vivid</b> 生动的"],
+["nat","出生","natural 自然的（天生的）","<b>native</b> 本地的、<b>nation</b> 国家"],
+["gen","产生、种类","gene 基因","<b>generate</b> 产生、<b>generation</b> 一代、<b>general</b> 一般的"],
+["cap / cept","拿、抓","capture 捕获","<b>accept</b> 接受、<b>except</b> 除外、<b>concept</b> 概念、<b>capable</b> 有能力的"],
+["ceiv","拿（-ceive）","receive 收到","<b>deceive</b> 欺骗、<b>perceive</b> 察觉"],
+["cred","相信","credit 信用","<b>incredible</b> 难以置信的、<b>credible</b> 可信的"],
+["sens / sent","感觉","sense 感觉","<b>sensitive</b> 敏感的、<b>consent</b> 同意（一起感觉）、<b>sentence</b> 句子"],
+["cur / curr","跑、流","current 当前的/水流","<b>occur</b> 发生、<b>currency</b> 货币、<b>curriculum</b> 课程"],
+["grad / gress","步、走","grade 年级/等级","<b>graduate</b> 毕业、<b>progress</b> 进步、<b>aggressive</b> 好斗的"],
+["rupt","破","erupt 爆发（破出来）","<b>interrupt</b> 打断、<b>corrupt</b> 腐败、<b>bankrupt</b> 破产"],
+["ject","扔","project 项目（向前扔出）","<b>reject</b> 拒绝、<b>inject</b> 注射、<b>object</b> 物体"],
+["fer","带、搬","transfer 转移","<b>prefer</b> 更喜欢、<b>refer</b> 参考、<b>suffer</b> 受苦"],
+["mov / mot / mob","动","movie 电影（动起来的）","<b>promote</b> 促进、<b>emotion</b> 情感、<b>mobile</b> 移动的"],
+["ten / tin / tain","握住","contain 包含（握在里面）","<b>maintain</b> 维持、<b>obtain</b> 获得、<b>continue</b> 继续"],
+["voc / vok","喊、声音","voice 声音","<b>vocabulary</b> 词汇、<b>advocate</b> 提倡、<b>provoke</b> 激起"],
+["pend / pens","悬、付","depend 依靠（挂在……上）","<b>expensive</b> 贵的、<b>pension</b> 养老金、<b>suspend</b> 暂停"],
+["clud / clus","关","include 包括（关进来）","<b>exclude</b> 排除、<b>conclude</b> 得出结论、<b>conclusion</b> 结论"],
+["solv / solu","松开、解决","solve 解决","<b>solution</b> 解决方案、<b>dissolve</b> 溶解、<b>resolve</b> 决心"],
+["volu / volv","卷、转","revolution 革命（翻转）","<b>evolve</b> 进化、<b>involve</b> 涉及（卷进来）"],
+["press","压","pressure 压力","<b>express</b> 表达（压出来）、<b>impress</b> 使印象深刻、<b>depress</b> 使沮丧"],
+["vers / vert","转","version 版本","<b>convert</b> 转换、<b>advertise</b> 做广告（转过头来看）、<b>diverse</b> 多样的"],
+["spir","呼吸","spirit 精神（气息）","<b>inspire</b> 激励（把气吹进去）、<b>expire</b> 过期"],
+["aqua / hydr","水","aquarium 水族馆","<b>hydrogen</b> 氢、<b>dehydrate</b> 脱水、<b>humidity</b> 湿度"],
+["terr","土地","territory 领土","<b>terrace</b> 露台、<b>terrain</b> 地形"],
+["mar","海","marine 海洋的","<b>submarine</b> 潜水艇（海下面）"],
+["man / manu","手","manual 手册/手动的","<b>manage</b> 管理（用手操控）、<b>manufacture</b> 制造、<b>manuscript</b> 手稿"],
+["ped / pod","脚","pedestrian 行人","<b>expedition</b> 远征、<b>podium</b> 讲台"],
+["capit / corp","头 / 身体","capital 首都（头城）","<b>corporation</b> 公司、<b>corpus</b> 语料库"]
+];
+document.getElementById("rootGrid").innerHTML='<div class="group">'+
+  handTable(["词根","核心含义","词族例词","记忆钩子"],ROOTS.map(function(r){
+    return '<tr data-searchable>'+
+      '<td class="c-form"><span class="form">'+esc(r[0])+'</span></td>'+
+      '<td class="c-mean">'+esc(r[1])+'</td>'+
+      '<td class="c-ex">'+r[3]+'</td>'+
+      '<td class="c-tip">'+esc(r[2])+'</td></tr>';
+  }).join(""))+'</div>';
+
+/* ---------- 常用词缀 ---------- */
+var COMMON_GROUPS=[
+{title:"常用前缀 · 按意思分组",hook:"认意思就行，不用纠结拼写",items:[
+ {form:"un- / in- / dis- / non- / a-",mean:"否定：不、无",ex:"<b>unhappy</b> 不开心、<b>incorrect</b> 不正确、<b>disagree</b> 不同意、<b>non-smoker</b> 不吸烟者、<b>atypical</b> 非典型的",tip:"un- 最常用；in- 接拉丁词；dis- 带“分开”感；non- 最中性（non-profit 非营利）；a- 是“无”。"},
+ {form:"de- / un- / dis-",mean:"逆转：去除、解开",ex:"<b>decrease</b> 减少、<b>decode</b> 解码、<b>unlock</b> 解锁、<b>disconnect</b> 断开",tip:"de- 去掉（decode 去掉密码），un- 解开（unlock），dis- 分开（disconnect）。"},
+ {form:"re- / fore- / post-",mean:"再次 / 之前 / 之后",ex:"<b>review</b> 复习、<b>forecast</b> 预报、<b>forehead</b> 前额、<b>postpone</b> 推迟、<b>postgraduate</b> 研究生",tip:"fore 是“前面”（forehead 前额），post 是“后面”（postpone 往后放）。"},
+ {form:"over- / under-",mean:"过度、在上 / 不足、在下",ex:"<b>overwork</b> 过度工作、<b>overcome</b> 克服、<b>understand</b> 理解、<b>underestimate</b> 低估、<b>underground</b> 地下的",tip:"over- 多是“太过”（overwork），under- 多是“不够”（underestimate）。"},
+ {form:"mis- / mal-",mean:"错误地 / 坏",ex:"<b>mistake</b> 错误、<b>misunderstand</b> 误解、<b>mislead</b> 误导、<b>malfunction</b> 故障、<b>malnutrition</b> 营养不良",tip:"mis- 是做错了，mal- 是本身坏。misunderstand = 理解错了。"},
+ {form:"auto- / self-",mean:"自己、自动",ex:"<b>automatic</b> 自动的、<b>autobiography</b> 自传、<b>self-confidence</b> 自信、<b>selfish</b> 自私的",tip:"auto 是希腊的“自己”，self 是英语的“自己”。autobiography = 自己写的传记。"},
+ {form:"homo- / hetero- / syn-",mean:"相同 / 不同 / 一起",ex:"<b>homogeneous</b> 同质的、<b>heterogeneous</b> 异质的、<b>synchronize</b> 同步、<b>synonym</b> 同义词",tip:"homo 同，hetero 异，syn 一起。synonym = 意思一起的词 = 同义词。"},
+ {form:"multi- / poly- / omni- / pan-",mean:"多 / 多 / 全部 / 全部",ex:"<b>multimedia</b> 多媒体、<b>multicultural</b> 多元文化的、<b>omnivore</b> 杂食动物、<b>pandemic</b> 大流行病",tip:"multi/poly 是“多”，omni/pan 是“全”。pandemic 比 epidemic 范围更大（全球）。"},
+ {form:"semi- / hemi- / demi-",mean:"半",ex:"<b>semi-final</b> 半决赛、<b>hemisphere</b> 半球、<b>semicircle</b> 半圆",tip:"semi 最常用：semi-final 半决赛。hemisphere 是地球的一半。"},
+ {form:"mono- / uni- · bi- / di- · tri-",mean:"一 · 二 · 三",ex:"<b>monotone</b> 单调、<b>uniform</b> 制服/统一的、<b>bicycle</b> 自行车、<b>dialogue</b> 对话、<b>triangle</b> 三角形",tip:"uni = 一（uniform 一种样式），bi = 二（bicycle 两个轮），tri = 三（triangle 三个角）。"},
+ {form:"quad- / pent- / hex- / oct- / dec-",mean:"四 / 五 / 六 / 八 / 十",ex:"<b>quadrangle</b> 四边形、<b>pentagon</b> 五角大楼、<b>octopus</b> 章鱼（八只脚）、<b>decade</b> 十年、<b>century</b> 世纪",tip:"octopus 八只脚，decade 十年，century 一百年。数字前缀在雅思阅读里很划算。"},
+ {form:"micro- / macro- / mega-",mean:"微小 / 宏观 / 巨大",ex:"<b>microscope</b> 显微镜、<b>macroeconomics</b> 宏观经济学、<b>megacity</b> 特大城市",tip:"micro 小到看不见，macro 大局，mega 超大。microphone 把小声音放大。"}
+]},
+{title:"常用后缀 · 按词性分组",hook:"看到后缀，先判断词性",items:[
+ {form:"名词 · 人",mean:"-er / -or / -ist / -ian / -ant / -ent / -ee",ex:"<b>teacher</b>、<b>actor</b>、<b>artist</b>、<b>musician</b>、<b>assistant</b>、<b>student</b>、<b>employee</b>",tip:"-ee 是被动的人（employee 被雇的），其他多是主动做事的人。"},
+ {form:"名词 · 事物/状态",mean:"-tion / -ment / -ness / -ity / -ance / -ence / -age / -ism",ex:"<b>education</b>、<b>development</b>、<b>happiness</b>、<b>ability</b>、<b>distance</b>、<b>difference</b>、<b>shortage</b>、<b>tourism</b>",tip:"雅思写作把动词变名词就靠它们：develop → development，happy → happiness。"},
+ {form:"形容词",mean:"-ful / -less / -ous / -al / -ic / -ive / -able / -ible / -ary",ex:"<b>careful</b>、<b>careless</b>、<b>dangerous</b>、<b>natural</b>、<b>economic</b>、<b>active</b>、<b>reliable</b>、<b>necessary</b>",tip:"-ive 很高频：active、creative、expensive。看到 -ive 先想形容词。"},
+ {form:"动词",mean:"-ize / -ise / -ify / -ate / -en",ex:"<b>organize</b> 组织、<b>simplify</b> 简化、<b>create</b> 创造、<b>widen</b> 加宽、<b>strengthen</b> 加强",tip:"-ify 是“使变成”：simplify 使简单。-en 接形容词：wide→widen，strong→strengthen。"},
+ {form:"副词",mean:"-ly / -ward(s) / -wise",ex:"<b>quickly</b> 快速地、<b>fortunately</b> 幸运地、<b>forward</b> 向前、<b>otherwise</b> 否则、<b>clockwise</b> 顺时针",tip:"-ly 不全是副词：friendly、lonely 是形容词。-wise 是“以……方式”。"},
+ {form:"学科 / 场所",mean:"-logy / -ics / -arium / -orium / -ery",ex:"<b>biology</b> 生物学、<b>physics</b> 物理、<b>aquarium</b> 水族馆、<b>auditorium</b> 礼堂、<b>bakery</b> 面包房",tip:"-logy 是学科，-arium/-orium 是场所：aquarium 装水的地方，auditorium 听讲的地方。"}
+]}
+];
+renderGroups("commonGroups",COMMON_GROUPS);
+
+/* ---------- 常见易错拼写 ---------- */
+var SPELLING=[
+{title:"metallurgy —— 易错拼写卡",body:'<div class="big">metall + ur<span class="g">g</span>y</div><p>它读 /məˈtælədʒi/，最后是“吉”的音，耳朵容易让你写成 ry——但那个“吉”是 <b>g</b> 发出来的，结尾必须是 <b>-urgy</b>。</p><p><b>metall</b> = metal 多一个 l，两个 l 像两根钢条；<b>-urgy</b> = 干活儿的尾巴，surgery（外科）也是它。冶金 = 金属 + 干活儿，干活儿的尾巴带 g。</p>'},
+{title:"不发音字母 —— 写出来但不读",body:'<div class="pair"><span><b>k</b>nife 刀、<b>k</b>now 知道</span><span><b>w</b>rite 写、<b>w</b>rong 错</span><span>dou<b>b</b>t 怀疑、de<b>b</b>t 债务</span><span>is<b>l</b>and 岛、ca<b>l</b>m 平静</span><span>si<b>g</b>n 标志、desi<b>g</b>n 设计</span><span><b>p</b>sychology 心理学</span></div><p>记法：kn-、wr- 开头第一个字母不读；sign/design 的 g 不读，但 signal（信号）里 g 就读出来了——词族一起记。</p>'},
+{title:"双写辅音 —— 短元音 + 单辅音结尾",body:'<p>重读闭音节：<b>stop → stopped</b>、<b>plan → planned</b>、<b>big → bigger</b>。先双写再加 -ed/-ing/-er。</p><p>英式双写 l：<b>travel → travelled</b>、<b>cancel → cancelled</b>（美式单 l）。</p><p>前缀同化双写：<b>illegal、irregular、different、occur、apply、attend</b>——双写字母多半是前缀变的马甲。</p>'},
+{title:"ie / ei —— 先 i 后 e 是常态",body:'<p>口诀：<b>i before e, except after c</b>（c 后面用 ei）。</p><div class="pair"><span>bel<b>ie</b>ve 相信</span><span>f<b>ie</b>ld 田野</span><span>rec<b>ei</b>ve 收到</span><span>perc<b>ei</b>ve 察觉</span><span>w<b>ei</b>ght 重量（例外）</span><span>for<b>ei</b>gn 外国的（例外）</span></div><p>receive / perceive 你刚学过词根 ceiv，ei 在 c 后面，正好对上口诀。</p>'},
+{title:"词尾变化三件套",body:'<ul><li><b>去 e 加 -ing</b>：make → making、write → writing（但 see → seeing 不去）</li><li><b>y 变 i</b>：happy → happiness、study → studied（元音 + y 不变：play → played）</li><li><b>-ie 变 y 加 -ing</b>：lie → lying、die → dying</li></ul>'},
+{title:"preservation / conservation / protection",body:'<p><b>preservation</b> = 原样保存、不让它变：preservation of historic buildings 保存历史建筑、food preservation 食品保鲜。重点是“别动它”。</p><p><b>conservation</b> = 保护着用、可持续地管：wildlife conservation 野生动物保育、energy conservation 节能。重点是“省着用”。</p><p><b>protection</b> = 防伤害的保护：child protection 儿童保护、sun protection 防晒。</p><p>记法：<b>preservation 封存起来，conservation 省着用，protection 挡伤害。</b></p>'},
+{title:"campaign / competition / contest / election",body:'<p><b>campaign</b> = 为目标组织的一系列活动：election campaign 竞选活动、advertising campaign 广告活动、charity campaign 慈善筹款。它有“竞选”义，但没有“竞争”义。</p><p><b>competition</b> = 竞争/比赛；<b>contest</b> = 具体争夺（规模较小）；<b>election</b> = 选举投票本身；<b>run for</b> = 竞选（动词）；<b>candidate</b> = 候选人。</p><p>串起来：候选人 <b>run for</b> office，组织 <b>campaign</b> 拉票，<b>election</b> 当天投票，全程充满 <b>competition</b>。</p>'},
+{title:"形近词大乱斗",body:'<div class="pair"><span><b>affect</b> 影响（动词）/ <b>effect</b> 效果（名词）</span><span><b>principal</b> 校长/主要的 / <b>principle</b> 原则</span><span><b>stationary</b> 静止的 / <b>stationery</b> 文具</span><span><b>compliment</b> 称赞 / <b>complement</b> 补充</span><span><b>advice</b> 建议（名词）/ <b>advise</b> 建议（动词）</span><span><b>practice</b> 练习（名词）/ <b>practise</b> 练习（动词，英式）</span><span><b>loose</b> 松的 / <b>lose</b> 失去</span><span><b>quiet</b> 安静 / <b>quite</b> 相当</span><span><b>desert</b> 沙漠 / <b>dessert</b> 甜点（双 s，因为想多吃）</span><span><b>through</b> 穿过 / <b>thorough</b> 彻底的 / <b>thought</b> 想法 / <b>though</b> 虽然 / <b>tough</b> 坚韧的</span></div>'}
+];
+document.getElementById("spellGrid").innerHTML=SPELLING.map(function(s,i){
+  return '<article class="card spell" data-searchable><h4>'+esc(s.title)+'</h4>'+s.body+'</article>';
+}).join("");
+
+/* ---------- 一页速查 ---------- */
+var CHEAT=[
+["-er / -or / -ar 选哪个","默认 -er；正式职业/机器 -or；-ar 背名单","interpreter · actor · burglar"],
+["pre- / pro- / per-","pre 看时间，pro 看方向，per 看穿透","preview · progress · permit"],
+["com- / con-","b/m/p 前 com-，其他 con-","combine · connect"],
+["in- / im- / il- / ir-","b/m/p 前 im-，l 前 il-，r 前 ir-","impossible · illegal · irregular"],
+["-able / -ible","完整动词 + able；残缺词根 + ible","comfortable · possible"],
+["-ant / -ent","-ate 变 -ant；其他多 -ent，名词同家族","assistant/assistance · different/difference"],
+["-tion / -sion","-t/-te 变 -tion；-d/-s 变 -sion","education · decision"],
+["-ary / -ery / -ory","-ary 形容词；-ery/-ory 场所","necessary · bakery · laboratory"],
+["-ful / -less","-ful 一个 l；-less 双 s","careful · careless"],
+["-ic / -ical","意思不同，整对记","economic 经济的 / economical 省钱的"],
+["双写字母开头","多半是 ad-/ob- 前缀同化","apply · occur · different"],
+["ie / ei","i 在 e 前，c 后面反过来","believe · receive"],
+["拆生词","前缀 + 词根 + 后缀，先认词性再猜义","transport = trans + port"],
+["preservation 等三兄弟","封存 / 省着用 / 挡伤害","preservation · conservation · protection"]
+];
+document.getElementById("cheatBody").innerHTML=CHEAT.map(function(r){
+  return '<tr><td data-l="卡住"><span class="en">'+esc(r[0])+'</span></td><td data-l="先想">'+esc(r[1])+'</td><td data-l="例子"><span class="en">'+esc(r[2])+'</span></td></tr>';
+}).join("");
+
+/* ---------- 自测 24 题 ---------- */
+var QUIZ=[
+{q:"She worked as an ___ at the international conference, translating speeches.",t:"她在国际会议上担任口译员，翻译发言。",o:["interpretor","interpreter","interpretar","interpretist"],a:1,why:"interpret 是完整动词，直接 + er。-er 是默认款，你上次错在这里，这次钉住。"},
+{q:"A ___ broke into the house at night and stole jewellery.",t:"一名夜盗半夜闯入房子，偷走了珠宝。",o:["burgler","burglar","burglor","burglist"],a:1,why:"burglar 在 -ar 名单里：burglar、liar、beggar、scholar、registrar。"},
+{q:"The charity works on wildlife ___ , protecting endangered species.",t:"这家慈善机构从事野生动物保育，保护濒危物种。",o:["comservation","conservation","preservation","protection"],a:1,why:"con- 后面是 s 不是 b/m/p，用 con-。野生动物保育是“保护着管”，用 conservation。"},
+{q:"Please ___ the form and return it before Friday.",t:"请填写表格并在周五前交回。",o:["complete","conplete","coomplete","compleet"],a:0,why:"complete：com- 后面是 p（闭嘴唇音），所以用 com- 不用 con-。"},
+{q:"Before the film starts, the cinema shows a ___ of coming attractions.",t:"电影开始前，影院会播放即将上映影片的预告。",o:["proview","perview","preview","priview"],a:2,why:"pre 看时间：提前看 = preview 预览/预告。"},
+{q:"With hard work, she made rapid ___ in her English.",t:"通过努力，她的英语进步很快。",o:["pregress","progress","pergress","progriss"],a:1,why:"pro 看方向：向前走 = progress 进步。"},
+{q:"Smoking is not ___ in this building.",t:"这栋楼里不允许吸烟。",o:["promitted","premitted","permitted","permittted"],a:2,why:"per 看穿透：permit 是放行穿过。permit 双写 t 再加 -ed：permitted。"},
+{q:"It is ___ to finish this task in one hour.",t:"一小时内完成这项任务是不可能的。",o:["inpossible","impossible","ilpossible","unpossible"],a:1,why:"p 前面用 im-：impossible。和 com- 同一规则，闭嘴唇音前用 m。"},
+{q:"Parking here is ___ ; you may get a fine.",t:"在这里停车是违法的，你可能会被罚款。",o:["inlegal","imlegal","illegal","unlegal"],a:2,why:"l 前面 in- 变 il-，所以 illegal 双 l。"},
+{q:"The chair is very ___ ; I could sit here all day.",t:"这把椅子很舒服，我能坐一整天。",o:["comfortible","comfortable","comforteble","comfortably"],a:1,why:"comfort 是完整单词 + able = comfortable。完整动词加 -able。"},
+{q:"It is ___ that the meeting will be cancelled.",t:"会议有可能会取消。",o:["possable","possible","possibel","posible"],a:1,why:"poss- 不是完整单词，用 -ible：possible。残缺词根加 -ible。"},
+{q:"The manager's ___ made an appointment for me.",t:"经理的助手为我预约了时间。",o:["assistent","assistant","assistont","assistance"],a:1,why:"assistant 是人（助手），assistance 是事（帮助）。-ant/-ance 同家族。"},
+{q:"There is a big ___ between the two prices.",t:"两个价格之间差别很大。",o:["differance","difference","differense","different"],a:1,why:"different（形容词）→ difference（名词），-ent/-ence 一家亲。"},
+{q:"Free ___ is available for all students.",t:"所有学生都可以获得免费教育。",o:["educasion","education","educetion","educition"],a:1,why:"educate 以 -te 结尾，名词用 -tion：education。"},
+{q:"After long discussion, they reached a ___.",t:"经过长时间讨论，他们做出了决定。",o:["decition","decision","decission","desicion"],a:1,why:"decide 以 -de 结尾，名词用 -sion：decision。"},
+{q:"She is a talented ___ who plays the piano beautifully.",t:"她是一位有才华的音乐家，钢琴弹得很好。",o:["musition","musician","musican","musicer"],a:1,why:"职业名词用 -cian：musician。读音像“申”，但指的是人就写 -cian。"},
+{q:"Please be ___ when you cross the road.",t:"过马路时请小心。",o:["carefull","careful","careless","carefuly"],a:1,why:"-ful 只有一个 l：careful。careless 是粗心的，意思反了。"},
+{q:"This car is very ___ ; it uses little petrol.",t:"这辆车很省油。",o:["economic","economical","economy","economics"],a:1,why:"economical 是省钱/节约的；economic 是经济的（economic growth 经济增长）。"},
+{q:"The ___ of historic buildings requires money and careful planning.",t:"保护历史建筑需要资金和周密规划。",o:["conservation","protection","preservation","reservation"],a:2,why:"历史建筑是“原样保存、不让它变”，用 preservation。你上次写了 protection，这次对上了。"},
+{q:"The charity launched a ___ to raise money for clean water.",t:"这家慈善机构发起了一场为清洁饮水筹款的活动。",o:["competition","campaign","council","contest"],a:1,why:"launched a ___ to raise money，发起的是活动 campaign。competition 是竞争本身。"},
+{q:"___ is the science of extracting metals from ores.",t:"冶金学是从矿石中提取金属的科学。",o:["Metallury","Metallurgy","Metalurgy","Metallargy"],a:1,why:"metall + urgy，尾巴带 g。你之前已经答对过，这题再确认一次。"},
+{q:"She won a ___ that paid for her two years of study abroad.",t:"她赢得了一笔奖学金，资助她两年的海外学习。",o:["prize","fellowship","friendship","leadership"],a:1,why:"资助学者读书的钱是 fellowship。prize 是奖品本身。"},
+{q:"The two companies decided to ___ on the new project.",t:"两家公司决定在新项目上合作。",o:["cooperate","comoperate","conoperate","co-operateed"],a:0,why:"co- 后跟元音 o：cooperate = co 一起 + operate 做事。"},
+{q:"The film is in French, but the English ___ at the bottom help me follow it.",t:"这部电影是法语的，但画面下方的英文字幕帮我跟上剧情。",o:["supertitles","subtitles","intertitles","overtitles"],a:1,why:"sub- 是在下面：subtitles 字幕在画面下方。super- 是在上面。"}
+];
+var qi=0,qScore=0,qAnswered=false,qWrong=[];
+var qNum=document.getElementById("qNum"),qScoreEl=document.getElementById("qScore"),
+    qBar=document.getElementById("qBar"),qText=document.getElementById("qText"),
+    qTrans=document.getElementById("qTrans"),qOpts=document.getElementById("qOpts"),
+    qFeedback=document.getElementById("qFeedback"),qNext=document.getElementById("qNext"),
+    qResult=document.getElementById("qResult");
+function renderQ(){
+  qAnswered=false;
+  var item=QUIZ[qi];
+  qNum.textContent="第 "+(qi+1)+" / "+QUIZ.length+" 题";
+  qScoreEl.textContent="得分 "+qScore;
+  qBar.style.width=(qi/QUIZ.length*100)+"%";
+  qText.innerHTML=esc(item.q).replace("___",'<span class="blank">?</span>');
+  qTrans.textContent="翻译："+item.t;
+  qFeedback.className="feedback"; qFeedback.innerHTML="";
+  qNext.hidden=true;
+  qNext.textContent=(qi===QUIZ.length-1)?"看结果":"下一题";
+  qOpts.innerHTML="";
+  item.o.forEach(function(opt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.className="opt";
+    b.innerHTML='<span class="en">'+esc(opt)+"</span>";
+    b.addEventListener("click",function(){answerQ(idx,b);});
+    qOpts.appendChild(b);
+  });
+}
+function answerQ(idx,btn){
+  if(qAnswered)return;
+  qAnswered=true;
+  var item=QUIZ[qi];
+  var buttons=qOpts.querySelectorAll(".opt");
+  buttons.forEach(function(b){b.disabled=true;});
+  buttons[item.a].classList.add("right");
+  if(idx===item.a){
+    qScore++;
+    qFeedback.innerHTML='<b class="ok">答对了。</b> '+esc(item.why);
+  }else{
+    btn.classList.add("wrong");
+    qWrong.push({item:item,picked:item.o[idx]});
+    qFeedback.innerHTML='<b class="no">答错了。</b> 你选了 <b class="en">'+esc(item.o[idx])+'</b>，正确答案 <b class="en">'+esc(item.o[item.a])+"</b>。"+esc(item.why);
+  }
+  qScoreEl.textContent="得分 "+qScore;
+  qFeedback.className="feedback show";
+  qNext.hidden=false;
+  qNext.focus();
+}
+qNext.addEventListener("click",function(){
+  if(qi<QUIZ.length-1){qi++;renderQ();}
+  else{finishQ();}
+});
+function finishQ(){
+  qBar.style.width="100%";
+  qNum.textContent="完成";
+  var verdict;
+  if(qScore>=22)verdict="这几个易错点基本掌握了，背词时大胆拆。";
+  else if(qScore>=17)verdict="大方向对了，错的几道就是还需要多练的易错点，复盘完再来一轮。";
+  else if(qScore>=12)verdict="规则已经摸到边了，回去翻对应组别看钩子，再练一次。";
+  else verdict="别慌，这正是查手册的意义：先看封面三条规则，再回来重做。";
+  var html='<p class="verdict">得分 '+qScore+" / "+QUIZ.length+"。"+verdict+"</p>";
+  if(qWrong.length){
+    html+="<p><b>错题复盘（"+qWrong.length+" 道）：</b></p>";
+    qWrong.forEach(function(w,i){
+      html+='<div class="wrong-item"><p><b>'+(i+1)+'.</b> '+esc(w.item.q.replace("___",w.item.o[w.item.a]))+'</p>'+
+        "<p>翻译："+esc(w.item.t)+"</p>"+
+        '<p>你选：<b class="en">'+esc(w.picked)+'</b> → 正确答案：<b class="en">'+esc(w.item.o[w.item.a])+"</b></p>"+
+        "<p>解析："+esc(w.item.why)+"</p></div>";
+    });
+  }else{
+    html+="<p>全对！这几个易错点你都掌握了。</p>";
+  }
+  qResult.innerHTML=html;
+  qResult.className="result show";
+  qNext.hidden=true;
+  qResult.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("qRestart").addEventListener("click",function(){
+  qi=0;qScore=0;qWrong=[];
+  qResult.className="result";qResult.innerHTML="";
+  renderQ();
+});
+renderQ();
+
+/* ---------- 搜索 ---------- */
+var searchInput=document.getElementById("search"),searchMsg=document.getElementById("searchMsg");
+function doSearch(){
+  var q=searchInput.value.trim().toLowerCase();
+  var cards=document.querySelectorAll("[data-searchable]");
+  if(!q){
+    cards.forEach(function(c){c.classList.remove("hidden-by-search");});
+    document.querySelectorAll(".group").forEach(function(g){g.classList.remove("hidden-by-search");});
+    searchMsg.textContent="";
+    return;
+  }
+  var hit=0;
+  cards.forEach(function(c){
+    var ok=c.textContent.toLowerCase().indexOf(q)>-1;
+    c.classList.toggle("hidden-by-search",!ok);
+    if(ok)hit++;
+  });
+  document.querySelectorAll(".group").forEach(function(g){
+    var any=g.querySelector("[data-searchable]:not(.hidden-by-search)");
+    g.classList.toggle("hidden-by-search",!any);
+  });
+  searchMsg.textContent=hit?("找到 "+hit+" 条，往下翻就能看。"):"没找到，换个关键词试试，如 -tion、一起、burglar。";
+}
+searchInput.addEventListener("input",doSearch);
+document.getElementById("clearSearch").addEventListener("click",function(){
+  searchInput.value="";doSearch();searchInput.focus();
+});
+
+/* ================= 游戏层：闯关 / 闪卡 / 配对 ================= */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var XP=0,totalStars=0;
+function addXp(n){XP+=n;document.getElementById("statXp").textContent=XP;}
+function setHeartsStat(n){document.getElementById("statHearts").textContent=n;}
+
+/* ---- 关卡题库（复用自测题 + 新题 + 拼词题） ---- */
+function C(q,t,o,a,why){return{type:"choice",q:q,t:t,o:o,a:a,why:why};}
+function B(q,t,chunks,extra,why){return{type:"build",q:q,t:t,chunks:chunks,extra:extra,answer:chunks.join(""),why:why};}
+var LEVELS=[
+{title:"结尾大冒险",sub:"-er / -or / -ar 谁来收尾",node:"-er",
+ hook:'<p><span class="en">-er</span> 是默认款，拿不准就写它：teacher、interpreter。</p><p><span class="en">-or</span> 是正式职业和机器：actor、director、doctor。</p><p><span class="en">-ar</span> 只有一小串名单：<span class="en">burglar、liar、beggar、scholar</span>。夜盗是个说谎者，装成乞丐骗学者——一句记完。</p>',
+ qs:[QUIZ[0],QUIZ[1],
+  C("The ___ of the film won an award for best direction.","这部电影的导演获得了最佳导演奖。",["directer","director","directar","directist"],1,"director 是正式职业，用 -or。direct + or。"),
+  C("He is a ___ ; nobody believes a word he says.","他是个说谎者，没人相信他的话。",["lier","lior","liar","lieer"],2,"liar 在 -ar 名单里。lie 去 e 加 ar。"),
+  B("拼出「口译员」","interpret（口译）+ 做这事的人",["interpret","er"],["or","ar"],"完整动词 + er，默认款。interpreter 不是 interpretor。"),
+  C("My ___ pays my salary at the end of each month.","我的雇主在每月月底发工资。",["employee","employer","employar","employist"],1,"-er 是主动做事的人（employer 雇主），-ee 是被动承受的人（employee 雇员）。"),
+  B("拼出「夜盗」","半夜闯进房子偷东西的人",["burg","lar"],["ler","lor"],"burglar 在 -ar 名单里，结尾是 lar 不是 ler。"),
+  C("She is a ___ of ancient history at the university.","她是大学里研究古代史的学者。",["scholer","scholar","scholor","schooler"],1,"scholar 也在 -ar 名单里。")]},
+{title:"方向三兄弟",sub:"pre- / pro- / per- / pri- 分清方向",node:"pre",
+ hook:'<p><span class="en">pre-</span> 看时间：之前、提前。preview 提前看。</p><p><span class="en">pro-</span> 看方向：向前、支持。progress 向前走。</p><p><span class="en">per-</span> 看穿透：贯穿、完全。permit 放行穿过，perfect 完全做成。</p><p><span class="en">pri-</span> 看排名：第一。primary 主要的，priority 排第一的事。</p>',
+ qs:[QUIZ[4],QUIZ[5],QUIZ[6],
+  B("拼出「预览 / 预告」","提前看",["pre","view"],["pro","per"],"pre 看时间：提前 + 看 = preview。"),
+  C("This is a ___ copy; the book is not for sale yet.","这是样书，这本书还没有正式出售。",["proview","preview","perview","priview"],1,"提前看的样书还是 preview，pre 看时间。"),
+  C("Learning English is my top ___ this year.","学英语是我今年的首要事项。",["proority","priority","periority","preority"],1,"pri 看排名：排第一的事是 priority。"),
+  B("拼出「进步」","向前走",["pro","gress"],["pre","per"],"pro 看方向：向前 + 走 = progress。"),
+  C("The ___ of the school spoke at the assembly.","校长在集会上讲话。",["principle","principal","principel","princepal"],1,"principal 是校长（也是“主要的”），principle 是原则。校长是你的 pal（朋友）——principal 结尾是 pal。")]},
+{title:"变形家族",sub:"com- / con- 和 in- / im- 的换装规则",node:"com",
+ hook:'<p>都是「一起」，拼写只看下一个字母：后面是 <span class="en">b / m / p</span>（要闭嘴唇的音），就用 <span class="en">com-</span>；其他用 <span class="en">con-</span>。</p><p>「不」也一样：<span class="en">impossible</span>（p 前用 im-）、<span class="en">illegal</span>（l 前变 il-）、<span class="en">irregular</span>（r 前变 ir-）。</p>',
+ qs:[QUIZ[2],QUIZ[3],QUIZ[7],QUIZ[8],QUIZ[22],
+  B("拼出「野生动物保育」里的保育","一起守住",["con","serv","ation"],["com","pre"],"con 后面是 s 不是 b/m/p，用 con-。conservation 你已经钉住了。"),
+  C("Please ___ me if you need any help.","如果你需要帮助，请联系我。",["comtact","contact","coontact","contakt"],1,"contact：con 后面是 t，用 con- 不用 com-。"),
+  B("拼出「不可能的」","不 + 可能",["im","possible"],["in","il"],"p 是闭嘴唇音，前面用 im-：impossible。")]},
+{title:"后缀家族",sub:"-able / -tion / -ant 这些结尾怎么选",node:"-tion",
+ hook:'<p>完整动词加 <span class="en">-able</span>（comfortable），残缺词根加 <span class="en">-ible</span>（possible）。</p><p>动词以 <span class="en">-t / -te</span> 结尾，名词用 <span class="en">-tion</span>（education）；以 <span class="en">-d / -s</span> 结尾用 <span class="en">-sion</span>（decision）。</p><p><span class="en">-ful</span> 只有一个 l，<span class="en">-less</span> 双 s：careful / careless。</p>',
+ qs:[QUIZ[9],QUIZ[10],QUIZ[13],QUIZ[14],QUIZ[16],QUIZ[17],
+  B("拼出「舒适的」","comfort + 能……的",["comfort","able"],["ible","full"],"comfort 是完整单词，加 -able。"),
+  C("The manager's ___ made an appointment for me.","经理的助手为我预约了时间。",["assistent","assistant","assistance","assistont"],1,"assistant 是人，assistance 是事。-ant / -ance 同家族。")]},
+{title:"词根拆拆乐",sub:"认识一个根，猜出一串词",node:"根",
+ hook:'<p><span class="en">spect</span> = 看（inspect 检查、respect 尊重），<span class="en">port</span> = 携带（transport 运输、export 出口），<span class="en">dict</span> = 说（predict 预言），<span class="en">aud</span> = 听（audience 听众），<span class="en">bio</span> = 生命（biology 生物学）。</p><p>拆词顺序：<b>前缀 + 词根 + 后缀</b>，先认词根，心脏找到了意思就出来了。</p>',
+ qs:[
+  C("transport = trans（跨越）+ port（？）","transport 是运输的意思。",["看","携带","说","写"],1,"port 是携带：transport 把东西带过远方，export 带出去，import 带进来。"),
+  C("Which word means 检查（向内看）？","哪个词是「检查」的意思？",["inspect","respect","expect","suspect"],0,"in 向内 + spect 看 = inspect 检查。respect 是回头看 = 尊重。"),
+  B("拼出「预言」","提前说",["pre","dict"],["pro","spect"],"pre 提前 + dict 说 = predict 预言。"),
+  C("The ___ clapped loudly at the end of the concert.","音乐会结束时，观众热烈鼓掌。",["audience","auditorium","audio","audible"],0,"aud 是听：audience 是听的人（观众/听众），auditorium 是听讲的场所（礼堂）。"),
+  C("biology = bio（生命）+ logy（？）","biology 是生物学。",["场所","学科","声音","光"],1,"-logy 是学科：biology 生物学，geology 地质学。"),
+  C("China ___ tea to many countries.","中国向许多国家出口茶叶。",["imports","exports","reports","supports"],1,"ex 向外 + port 携带 = export 出口；import 是进口。"),
+  B("拼出「水族馆」","水 + 场所",["aqua","rium"],["bio","logy"],"aqua 水 + -arium 场所 = aquarium 水族馆。"),
+  C("Few animals can ___ without water for long.","很少有动物能长时间没水存活。",["survive","revive","arrive","derive"],0,"survive 是存活，里面藏着 viv = 活（vitamin 维生素是生命素）。")]},
+{title:"综合复习",sub:"把常见易错点全部再练一遍",node:"★",
+ hook:'<p><span class="en">preservation</span> 封存起来（历史建筑原样保存），<span class="en">conservation</span> 省着用（野生动物保育），<span class="en">protection</span> 挡伤害（防晒、儿童保护）。</p><p><span class="en">campaign</span> 是为目标组织的一系列活动（竞选活动、筹款活动），竞争本身是 <span class="en">competition</span>。</p><p><span class="en">metallurgy</span> 的尾巴带 g：metall + urgy。</p>',
+ qs:[QUIZ[18],QUIZ[19],QUIZ[20],QUIZ[21],QUIZ[23],
+  B("拼出「冶金学」","金属 + 干活儿的尾巴",["metall","urgy"],["ury","argy"],"metall + urgy，尾巴带 g。你之前答对过，这题再确认一次。"),
+  C("Energy ___ means using less energy, not stopping completely.","节能是少用能源，而不是完全不用。",["preservation","conservation","protection","reservation"],1,"省着用是 conservation。preservation 是封存不动。"),
+  B("拼出「原样保存」","提前护住，不让它变",["pre","serv","ation"],["con","pro"],"pre 提前 + serv 守 + ation = preservation。conservation 是省着用，别混。")]}
+];
+
+var levelBest=LEVELS.map(function(){return{stars:0,best:null};});
+function starsHtml(n){var s="";for(var i=0;i<3;i++)s+='<span class="'+(i<n?"":"off")+'">★</span>';return s;}
+function renderPath(){
+  document.getElementById("levelPath").innerHTML=LEVELS.map(function(lv,i){
+    var b=levelBest[i];
+    return '<button class="level'+(b.stars?" done":"")+'" data-level="'+i+'" type="button">'+
+      '<span class="node">'+esc(lv.node)+'</span>'+
+      '<span class="info"><h3>第 '+(i+1)+' 关 · '+esc(lv.title)+'</h3><p>'+esc(lv.sub)+' · '+lv.qs.length+' 题</p></span>'+
+      '<span class="meta"><span class="stars">'+starsHtml(b.stars)+'</span>'+
+      (b.best!==null?'<div class="best">最佳 '+b.best+'/'+lv.qs.length+'</div>':'<div class="best">未练习</div>')+
+      '</span></button>';
+  }).join("");
+  document.querySelectorAll("[data-level]").forEach(function(el){
+    el.addEventListener("click",function(){startLevel(+el.getAttribute("data-level"));});
+  });
+  var next=0;while(next<LEVELS.length&&levelBest[next].stars>=2)next++;
+  var btn=document.getElementById("startNext");
+  if(next>=LEVELS.length){btn.textContent="全部通关，再练一遍综合复习";btn.onclick=function(){startLevel(LEVELS.length-1);};}
+  else{btn.textContent="开始第 "+(next+1)+" 关 · "+LEVELS[next].title;btn.onclick=function(){startLevel(next);};}
+}
+
+/* ---- 闯关引擎 ---- */
+var G=null;
+var stage=document.getElementById("stage");
+function showPlayer(on){
+  document.getElementById("mapHome").hidden=on;
+  document.getElementById("player").hidden=!on;
+  document.body.classList.toggle("playing",on);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("backMap").addEventListener("click",function(){showPlayer(false);renderPath();setHeartsStat(5);});
+function paintHearts(){
+  var h="";for(var i=0;i<5;i++)h+='<span class="'+(i<G.hearts?"":"off")+'">♥</span>';
+  document.getElementById("pHearts").innerHTML=h;
+  setHeartsStat(G.hearts);
+  document.getElementById("pCombo").textContent=G.combo>=2?("连对 ×"+G.combo):"";
+  document.getElementById("pBar").style.width=(G.idx/G.queue.length*100)+"%";
+}
+function startLevel(i){
+  G={level:i,queue:LEVELS[i].qs.map(function(q){return{q:q,retry:false};}),
+     idx:0,hearts:5,combo:0,firstRight:0,firstTotal:LEVELS[i].qs.length,wrong:[],answered:false};
+  showPlayer(true);paintHearts();
+  var lv=LEVELS[i];
+  stage.innerHTML='<div class="kicker">第 '+(i+1)+' 关 · 先看 20 秒钩子</div>'+
+    '<h2>'+esc(lv.title)+'</h2><p style="color:var(--muted);margin:0">'+esc(lv.sub)+' · 共 '+lv.qs.length+' 题，答错的会排到最后再练一次</p>'+
+    '<div class="hook-box">'+lv.hook+'</div>'+
+    '<div class="stage-btns"><button class="btn" id="goQuiz" type="button">记住了，开始答题</button></div>';
+  document.getElementById("goQuiz").addEventListener("click",renderStageQ);
+}
+function renderStageQ(){
+  if(G.idx>=G.queue.length){finishLevel();return;}
+  G.answered=false;paintHearts();
+  var cur=G.queue[G.idx],item=cur.q;
+  var head='<div class="kicker">第 '+(G.idx+1)+' / '+G.queue.length+' 题'+(cur.retry?'<span class="retry-tag">再练一次</span>':"")+'</div>';
+  if(item.type==="build"){
+    stage.innerHTML=head+'<p class="qtext">'+esc(item.q)+'</p><p class="qtrans">'+esc(item.t)+' · 按顺序点下面的碎片拼出来</p>'+
+      '<div class="build-slot" id="buildSlot"><span class="hint">点碎片放进来，点已放的可以拿回去</span></div>'+
+      '<div class="chunk-tray" id="chunkTray"></div>'+
+      '<div class="feedback" id="sFeedback" aria-live="polite"></div>'+
+      '<div class="stage-btns"><button class="btn" id="sCheck" type="button">检查</button>'+
+      '<button class="btn" id="sNext" type="button" hidden>下一题</button></div>';
+    var pieces=shuffle(item.chunks.concat(item.extra||[]).map(function(c,i){return{c:c,id:i};}));
+    var placed=[];
+    var tray=document.getElementById("chunkTray"),slot=document.getElementById("buildSlot");
+    function paintBuild(){
+      slot.innerHTML=placed.length?placed.map(function(p,i){return '<button class="chunk placed" data-slot="'+i+'" type="button">'+esc(p.c)+'</button>';}).join(""):'<span class="hint">点碎片放进来，点已放的可以拿回去</span>';
+      slot.querySelectorAll("[data-slot]").forEach(function(el){
+        el.addEventListener("click",function(){if(G.answered)return;placed.splice(+el.getAttribute("data-slot"),1);paintBuild();});
+      });
+      tray.innerHTML=pieces.map(function(p){
+        var used=placed.some(function(x){return x.id===p.id;});
+        return '<button class="chunk'+(used?" used":"")+'" data-piece="'+p.id+'" type="button">'+esc(p.c)+'</button>';
+      }).join("");
+      tray.querySelectorAll("[data-piece]").forEach(function(el){
+        el.addEventListener("click",function(){
+          if(G.answered)return;
+          var p=pieces.filter(function(x){return x.id===+el.getAttribute("data-piece");})[0];
+          placed.push(p);paintBuild();
+        });
+      });
+    }
+    paintBuild();
+    document.getElementById("sCheck").addEventListener("click",function(){
+      if(G.answered||!placed.length)return;
+      var built=placed.map(function(p){return p.c;}).join("");
+      settle(built===item.answer,item,'你拼的是 <b class="en">'+esc(built)+'</b>，正确答案 <b class="en">'+esc(item.answer)+'</b>。');
+    });
+  }else{
+    var order=shuffle(item.o.map(function(o,i){return{o:o,i:i};}));
+    stage.innerHTML=head+'<p class="qtext">'+esc(item.q).replace("___",'<span class="blank">?</span>')+'</p>'+
+      '<p class="qtrans">翻译：'+esc(item.t)+'</p><div class="opts" id="sOpts"></div>'+
+      '<div class="feedback" id="sFeedback" aria-live="polite"></div>'+
+      '<div class="stage-btns"><button class="btn" id="sNext" type="button" hidden>下一题</button></div>';
+    var box=document.getElementById("sOpts");
+    order.forEach(function(entry){
+      var b=document.createElement("button");
+      b.type="button";b.className="opt";
+      b.innerHTML='<span class="en">'+esc(entry.o)+'</span>';
+      b.addEventListener("click",function(){
+        if(G.answered)return;
+        box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;});
+        box.childNodes.forEach(function(x,j){if(order[j].i===item.a)x.classList.add("right");});
+        if(entry.i!==item.a)b.classList.add("wrong");
+        settle(entry.i===item.a,item,'你选了 <b class="en">'+esc(entry.o)+'</b>，正确答案 <b class="en">'+esc(item.o[item.a])+'</b>。');
+      });
+      box.appendChild(b);
+    });
+  }
+  document.getElementById("sNext").addEventListener("click",function(){G.idx++;renderStageQ();});
+}
+function settle(right,item,wrongPrefix){
+  G.answered=true;
+  var cur=G.queue[G.idx];
+  var fb=document.getElementById("sFeedback");
+  if(right){
+    G.combo++;
+    var gain=10+(G.combo>=3?5:0);
+    addXp(gain);
+    if(!cur.retry)G.firstRight++;
+    fb.innerHTML='<b class="ok">'+(cur.retry?"这次答对了！":"答对了！")+'</b> +'+gain+' XP。'+esc(item.why);
+  }else{
+    G.combo=0;G.hearts--;
+    if(!cur.retry){
+      G.queue.push({q:item,retry:true});
+      G.wrong.push(item);
+    }
+    var refill="";
+    if(G.hearts<=0){G.hearts=5;refill=" 爱心用完了——给你补满，错题再练完照样过关，不用重来。";}
+    fb.innerHTML='<b class="no">差一点。</b> '+wrongPrefix+esc(item.why)+refill;
+  }
+  fb.className="feedback show";
+  paintHearts();
+  var check=document.getElementById("sCheck");if(check)check.hidden=true;
+  var next=document.getElementById("sNext");
+  next.hidden=false;
+  next.textContent=(G.idx>=G.queue.length-1)?"看结果":"下一题";
+  next.focus({preventScroll:true});
+  setTimeout(function(){next.scrollIntoView({behavior:"smooth",block:"center"});},60);
+}
+function finishLevel(){
+  document.getElementById("pBar").style.width="100%";
+  var lv=LEVELS[G.level];
+  var ratio=G.firstRight/G.firstTotal;
+  var stars=ratio>=0.9?3:(ratio>=0.65?2:1);
+  var prev=levelBest[G.level];
+  if(stars>prev.stars){totalStars+=stars-prev.stars;prev.stars=stars;}
+  if(prev.best===null||G.firstRight>prev.best)prev.best=G.firstRight;
+  document.getElementById("statStars").textContent=totalStars;
+  addXp(stars*10);
+  var verdict=stars===3?"几乎全对，这个易错点你已经掌握了。":
+    stars===2?"过关！错的那几道这次都答对了，隔天再练一次就记牢了。":
+    "过关靠的是错题再练——这正是设计好的：错一次、再练一次，就记住了。";
+  var html='<div class="kicker">第 '+(G.level+1)+' 关完成</div>'+
+    '<div class="result-stars">'+starsHtml(stars)+'</div>'+
+    '<h2 style="text-align:center">'+G.firstRight+' / '+G.firstTotal+' 题首答正确</h2>'+
+    '<p style="text-align:center;color:var(--muted)">'+verdict+'<br>通关奖励 +'+(stars*10)+' XP</p>';
+  if(G.wrong.length){
+    html+='<p><b>本关错题（已再练，留着瞄一眼）：</b></p>';
+    G.wrong.forEach(function(item,i){
+      var ans=item.type==="build"?item.answer:item.o[item.a];
+      html+='<div class="wrong-item"><p><b>'+(i+1)+'.</b> '+esc(item.q.replace("___",ans))+'</p>'+
+        '<p>翻译：'+esc(item.t)+'</p><p>正确答案：<b class="en">'+esc(ans)+'</b></p>'+
+        '<p>解析：'+esc(item.why)+'</p></div>';
+    });
+  }
+  html+='<div class="stage-btns">';
+  if(G.level<LEVELS.length-1)html+='<button class="btn" id="nextLevel" type="button">下一关 · '+esc(LEVELS[G.level+1].title)+'</button>';
+  html+='<button class="btn ghost" id="replayLevel" type="button">再玩一次</button>'+
+        '<button class="btn ghost" id="toMap" type="button">回地图</button></div>';
+  stage.innerHTML=html;
+  var nl=document.getElementById("nextLevel");
+  if(nl)nl.addEventListener("click",function(){startLevel(G.level+1);});
+  document.getElementById("replayLevel").addEventListener("click",function(){startLevel(G.level);});
+  document.getElementById("toMap").addEventListener("click",function(){showPlayer(false);renderPath();setHeartsStat(5);});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+renderPath();
+
+/* ---- 闪卡 ---- */
+function flattenGroups(groups,cat){
+  var out=[];
+  groups.forEach(function(g){g.items.forEach(function(it){
+    out.push({cat:cat,form:it.form,mean:it.mean,ex:it.ex,tip:it.tip||""});
+  });});
+  return out;
+}
+var DECKS={
+  confuse:flattenGroups(PREFIX_GROUPS,"易混前缀").concat(flattenGroups(SUFFIX_GROUPS,"易混后缀")),
+  roots:ROOTS.map(function(r){return{cat:"高频词根",form:r[0],mean:"= "+r[1],ex:r[3],tip:"钩子："+r[2]};}),
+  common:flattenGroups(COMMON_GROUPS,"常用词缀")
+};
+var deck=[],deckIdx=0,deckName="confuse",gradeCount={yes:0,mid:0,no:0};
+var flashEl=document.getElementById("flash");
+function loadDeck(name){
+  deckName=name;deck=shuffle(DECKS[name]);deckIdx=0;gradeCount={yes:0,mid:0,no:0};
+  document.querySelectorAll("#deckBar [data-deck]").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-deck")===name);
+  });
+  paintFlash();
+}
+function paintFlash(){
+  flashEl.classList.remove("flipped");
+  var c=deck[deckIdx];
+  document.getElementById("fCat").textContent=c.cat;
+  document.getElementById("fCat2").textContent=c.cat+" · "+c.form;
+  document.getElementById("fForm").textContent=c.form;
+  document.getElementById("fMean").textContent=c.mean;
+  document.getElementById("fEx").innerHTML=c.ex;
+  var tip=document.getElementById("fTip");
+  tip.innerHTML=c.tip?("<b>记忆钩子 · </b>"+c.tip):"";
+  tip.style.display=c.tip?"block":"none";
+  document.getElementById("fProg").textContent="第 "+(deckIdx+1)+" / "+deck.length+" 张";
+  document.getElementById("fScore").textContent="认识 "+gradeCount.yes+" · 模糊 "+gradeCount.mid+" · 不认识 "+gradeCount.no;
+}
+flashEl.addEventListener("click",function(){flashEl.classList.toggle("flipped");});
+flashEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flashEl.classList.toggle("flipped");}});
+document.querySelectorAll("[data-grade]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var g=b.getAttribute("data-grade");
+    gradeCount[g]++;
+    if(g==="yes")addXp(2);
+    if(g==="no"){deck.push(deck[deckIdx]);}
+    deckIdx++;
+    if(deckIdx>=deck.length){
+      document.getElementById("fProg").textContent="这一轮翻完了！认识 "+gradeCount.yes+" 张";
+      deck=shuffle(DECKS[deckName]);deckIdx=0;gradeCount={yes:0,mid:0,no:0};
+      paintFlash();
+      document.getElementById("fProg").textContent="新一轮开始 · 第 1 / "+deck.length+" 张";
+      return;
+    }
+    paintFlash();
+  });
+});
+document.querySelectorAll("#deckBar [data-deck]").forEach(function(b){
+  b.addEventListener("click",function(){loadDeck(b.getAttribute("data-deck"));});
+});
+document.getElementById("shuffleDeck").addEventListener("click",function(){loadDeck(deckName);});
+loadDeck("confuse");
+
+/* ---- 配对消消乐 ---- */
+var PAIRS=[
+["pre-","在……之前"],["pro-","向前 / 支持"],["per-","贯穿 / 完全"],["pri-","第一 / 首要"],
+["com-","一起（b/m/p 前）"],["con-","一起（其他字母前）"],["-er","默认款：做事的人"],["-or","正式职业 / 机器"],
+["-ar","名单少数派"],["-able","完整动词后"],["-ible","残缺词根后"],["-tion","-t/-te 动词的名词"],
+["-sion","-d/-s 动词的名词"],["spect","看"],["port","携带"],["dict","说"],
+["struct","建造"],["aud","听"],["bio","生命"],["sub-","在下面"],
+["super-","在上面 / 超过"],["inter-","在……之间"],["-ful","充满（一个 l）"],["-less","没有（双 s）"]
+];
+var mSel=null,mMatched=0,mMoves=0,mRound=0;
+function startMatch(){
+  mSel=null;mMatched=0;mMoves=0;
+  var start=(mRound*6)%PAIRS.length;
+  var round=[];
+  for(var i=0;i<6;i++)round.push(PAIRS[(start+i)%PAIRS.length]);
+  var left=shuffle(round),right=shuffle(round);
+  document.getElementById("mLeft").innerHTML=left.map(function(p){
+    return '<button class="mtile en" data-key="'+esc(p[0])+'" type="button">'+esc(p[0])+'</button>';
+  }).join("");
+  document.getElementById("mRight").innerHTML=right.map(function(p){
+    return '<button class="mtile" data-key="'+esc(p[0])+'" type="button">'+esc(p[1])+'</button>';
+  }).join("");
+  var fb=document.getElementById("mFeedback");fb.className="feedback";fb.innerHTML="";
+  document.getElementById("mNext").hidden=true;
+  paintMatchMeta();
+  document.querySelectorAll("#mLeft .mtile").forEach(function(el){
+    el.addEventListener("click",function(){
+      document.querySelectorAll("#mLeft .mtile").forEach(function(x){x.classList.remove("sel");});
+      el.classList.add("sel");mSel=el;
+    });
+  });
+  document.querySelectorAll("#mRight .mtile").forEach(function(el){
+    el.addEventListener("click",function(){
+      if(!mSel){
+        el.classList.add("shake");setTimeout(function(){el.classList.remove("shake");},380);
+        return;
+      }
+      mMoves++;
+      if(el.getAttribute("data-key")===mSel.getAttribute("data-key")){
+        el.classList.add("done");mSel.classList.remove("sel");mSel.classList.add("done");
+        mSel=null;mMatched++;addXp(5);
+        if(mMatched>=6){
+          var fb2=document.getElementById("mFeedback");
+          fb2.innerHTML='<b class="ok">全部消除！</b> 用了 '+mMoves+' 步，+30 XP。这组词缀已经眼熟了，下一轮换一组。';
+          fb2.className="feedback show";
+          document.getElementById("mNext").hidden=false;
+        }
+      }else{
+        el.classList.add("shake");
+        var wrongSel=mSel;
+        setTimeout(function(){el.classList.remove("shake");wrongSel.classList.remove("sel");},380);
+        mSel=null;
+      }
+      paintMatchMeta();
+    });
+  });
+}
+function paintMatchMeta(){
+  document.getElementById("mProg").textContent="已消除 "+mMatched+" / 6 对";
+  document.getElementById("mMoves").textContent="步数 "+mMoves;
+}
+document.getElementById("mNext").addEventListener("click",function(){mRound++;startMatch();});
+document.getElementById("mRestart").addEventListener("click",function(){mRound++;startMatch();});
+startMatch();
+
+/* ---- 视图切换 / 主题 ---- */
+function gotoView(name){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
+  document.getElementById("view-"+name).classList.add("active");
+  document.body.classList.toggle("playing",name==="play"&&!document.getElementById("player").hidden);
+  document.querySelectorAll(".bottomnav button").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-view")===name);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".bottomnav button").forEach(function(b){
+  b.addEventListener("click",function(){gotoView(b.getAttribute("data-view"));});
+});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){gotoView(b.getAttribute("data-goto"));});
+});
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var html=document.documentElement;
+  var night=html.getAttribute("data-theme")!=="night";
+  html.setAttribute("data-theme",night?"night":"day");
+  this.textContent=night?"日间阅读":"夜间护眼";
+});
+
+</script>
+</body>
+</html>
