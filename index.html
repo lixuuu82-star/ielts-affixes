@@ -29,7 +29,7 @@ html[data-theme="night"]{
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* instant chapter jumps: long smooth scrolls flash blank on phones */
 body{
   margin:0;color:var(--ink);
   font-family:var(--sans);
@@ -120,7 +120,6 @@ td.c-tip{width:28%;color:var(--muted);font-size:14.5px}
 td.c-tip b{color:var(--ink)}
 table.hand.cheat td:first-child{width:24%;font-weight:600}
 table.hand.cheat td .en{font-size:16.5px}
-.hidden-by-search{display:none!important}
 @media(max-width:700px){
   table.hand thead{display:none}
   table.hand,table.hand tbody,table.hand tr,table.hand td{display:block;width:100%}
@@ -141,18 +140,12 @@ table.hand.cheat td .en{font-size:16.5px}
 /* ---------- dictionary sections ---------- */
 .sticky{position:sticky;top:0;z-index:50;margin:34px -52px 0;padding:14px 52px 12px;background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line)}
 @media(max-width:760px){.sticky{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
-.searchrow{display:flex;gap:8px}
-.searchrow input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:6px;padding:8px 16px;font-size:16px;background:var(--paper2);outline:none;color:var(--ink)}
-.searchrow input:focus{border-color:var(--navy);background:var(--paper)}
-.searchrow button{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--muted);font-weight:500;padding:0 18px;min-height:46px}
-.searchrow button:hover{color:var(--navy);border-color:var(--navy)}
-#searchMsg{font-size:13.5px;color:var(--muted);margin:6px 2px 0;min-height:18px}
-nav.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+nav.chips{display:flex;flex-wrap:wrap;gap:6px 8px}
 nav.chips a{display:inline-flex;align-items:center;min-height:36px;padding:3px 13px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--muted);text-decoration:none;font-size:14px}
 nav.chips a:hover{color:var(--navy);border-color:var(--navy)}
 nav.chips a.hot{color:var(--navy);border-color:var(--navy);font-weight:700}
-section.dict-sec{margin-top:58px;scroll-margin-top:190px}
-@media(min-width:761px){section.dict-sec{scroll-margin-top:165px}}
+section.dict-sec{margin-top:58px;scroll-margin-top:84px}
+
 .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--navy);padding-bottom:10px}
 .sec-head .badge{flex:none;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.3em}
 .sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(23px,5vw,30px);font-weight:700;color:var(--navy);line-height:1.35;letter-spacing:.03em}
@@ -326,6 +319,161 @@ body.playing .topbar{display:none}
 }
 ::selection{background:#cfe0ef;color:#173a5e}
 html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
+
+html{-webkit-text-size-adjust:100%}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* ================= phones ================= */
+@media(max-width:700px){
+  body{font-size:15.5px;line-height:1.75;padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wrap{padding:12px 16px 40px}
+  .hide-m{display:none}
+
+  /* top bar: one slim row */
+  .topbar{flex-wrap:nowrap;gap:8px;padding-bottom:10px}
+  .top-byline{font-size:12.5px;letter-spacing:.08em;padding:4px 10px 4px calc(10px + .08em)}
+  .stats{flex:1;justify-content:center;gap:10px;font-size:13px;flex-wrap:nowrap}
+  .theme-btn{padding:5px 9px;font-size:12.5px;min-height:34px;white-space:nowrap}
+
+  /* cover: compact, signature still big */
+  .masthead{padding:22px 2px 2px}
+  .mast-en{font-size:min(33px,8.8vw);letter-spacing:.02em;white-space:nowrap}
+  .mast-sub{font-size:12.5px;letter-spacing:.1em;margin-top:8px}
+  .mast-rule{margin-top:16px}
+  .masthead h1{font-size:25px;margin-top:16px}
+  .mast-byline{font-size:15.5px;letter-spacing:.18em;padding:8px 20px 8px calc(20px + .18em);margin:16px 0 0}
+  .masthead .sub{font-size:14.5px;line-height:1.8;text-align:left;margin-top:14px}
+  .mast-dup{display:none}
+
+  /* chapters: slim sticky bar, 4x2 chip grid */
+  .sticky{margin:18px -16px 0;padding:10px 16px}
+  nav.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  nav.chips a{justify-content:center;text-align:center;min-height:36px;padding:4px 2px;font-size:13px;line-height:1.35}
+
+  /* handbook rows become scannable cards */
+  .group{margin-top:26px}
+  .group-title{margin-bottom:10px}
+  .group-title h3{font-size:18px}
+  .group-title .hook{font-size:13.5px}
+  .howto{justify-content:flex-start;margin-top:14px}
+  .howto .btn{flex:1}
+  .tbl-wrap{border:none;background:transparent;overflow:visible}
+  table.hand tbody tr{border:1px solid var(--line);border-radius:8px;padding:14px 15px 13px;margin-bottom:10px;background:var(--paper)}
+  table.hand tbody tr:nth-child(even){background:var(--alt)}
+  td.c-form .form{font-size:20.5px}
+  td.c-mean{margin-top:3px;font-size:15.5px}
+  td.c-ex{margin-top:6px;line-height:1.8;font-size:15px}
+  td.c-ex b{font-size:16.5px}
+  td.c-tip{margin-top:10px;padding:9px 12px;font-size:14px;line-height:1.75;border-radius:6px}
+  table.hand.cheat td{line-height:1.75}
+
+  /* chapters */
+  section.dict-sec{margin-top:38px;scroll-margin-top:118px}
+  .sec-head{gap:8px;padding-bottom:8px;align-items:center}
+  .sec-head .badge{font-size:12.5px;letter-spacing:.18em}
+  .sec-head h2{font-size:20.5px}
+  .sec-head .byline{font-size:12px;letter-spacing:.08em;padding:3px 10px 3px calc(10px + .08em);margin-left:0}
+  .sec-desc{font-size:14.5px;line-height:1.8;margin-top:10px}
+  .chap-byline{margin-top:20px;text-align:center}
+  .chap-byline span{font-size:13.5px;padding:4px 14px 4px calc(14px + .18em)}
+  .spell{padding:16px}
+  .spell .big{font-size:25px;overflow-wrap:anywhere}
+  .quiz-card{padding:18px 16px}
+  .qtext{font-size:19px}
+  .opt{min-height:52px}
+
+  /* level map + player */
+  .greet{padding:22px 0 2px}
+  .greet h1{font-size:26px}
+  .head-byline{font-size:13px;letter-spacing:.12em;padding:4px 13px 4px calc(13px + .12em)}
+  .greet p{font-size:14.5px;line-height:1.8}
+  .greet .row .btn{flex:1;padding:11px 10px}
+  .path{margin-top:22px}
+  .level{padding:14px 2px;gap:12px}
+  .level .info p{font-size:13.5px;line-height:1.6}
+  .mini{padding:16px}
+  .player{padding-top:16px}
+  .player-top{gap:8px}
+  .player-top .byline{font-size:12px;letter-spacing:.08em;padding:3px 10px 3px calc(10px + .08em)}
+  .stage{padding:20px 16px}
+  .hook-box{padding:14px 15px;font-size:15px}
+  .chunk{font-size:18px;padding:8px 14px;min-height:46px}
+  .stage-btns .btn,.quiz-btns .btn{flex:1}
+
+  /* flashcards: fit one screen with the grade row */
+  .sec-title{font-size:25px;margin:22px 0 4px}
+  .deck-bar{gap:6px;margin:14px 0}
+  .deck-bar button{flex:1;padding:8px 4px;font-size:14px;white-space:nowrap}
+  .flash{height:292px}
+  .face{padding:22px 18px}
+  .grade-row{gap:8px}
+  .grade{font-size:14.5px;min-height:50px}
+
+  /* match */
+  .match-grid{gap:10px}
+  .mtile{min-height:52px;padding:11px 8px;font-size:14.5px;line-height:1.5}
+  .mtile.en{font-size:17.5px}
+
+  .view-byline{margin-top:30px}
+  .view-byline span{font-size:14.5px;padding:7px 18px 7px calc(18px + .2em)}
+  footer{margin-top:40px}
+
+  /* bottom nav: full-width thumb bar, never floats over text */
+  .bottomnav{left:0;right:0;transform:none;bottom:0;max-width:none;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -6px 20px rgba(23,58,94,.10);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottomnav button{flex:1;padding:12px 4px;font-size:15.5px;min-height:54px}
+}
+
+/* ================= iPad / tablets (768-1024, portrait first) ================= */
+@media(min-width:701px) and (max-width:1024px){
+  body{font-size:16px;line-height:1.8;padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wrap{padding:20px 36px 52px}
+  .masthead{padding:40px 12px 6px}
+  .sticky{margin:26px -36px 0;padding:12px 36px}
+  nav.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  nav.chips a{justify-content:center;text-align:center;min-height:42px;padding:6px 4px;font-size:14.5px}
+  section.dict-sec{margin-top:48px;scroll-margin-top:132px}
+  table.hand{font-size:15px}
+  table.hand tbody td{padding:15px 14px;line-height:1.8}
+  td.c-form .form{font-size:19.5px}
+  td.c-ex b{font-size:16.5px}
+  td.c-tip{font-size:14px}
+  .sec-head h2{font-size:26px}
+  .opt{min-height:56px}
+  .level{padding:18px 4px}
+  .flash{height:360px}
+  .grade{min-height:54px}
+  .mtile{min-height:58px}
+  .bottomnav{left:0;right:0;transform:none;bottom:0;max-width:none;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -6px 20px rgba(23,58,94,.10);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottomnav button{flex:1;padding:13px 4px;font-size:16px;min-height:56px}
+}
+/* iPad portrait narrow end: keep the 4-column table readable */
+@media(min-width:701px) and (max-width:860px){
+  .wrap{padding-left:28px;padding-right:28px}
+  .sticky{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
+  table.hand tbody td{padding:14px 11px}
+  td.c-form{width:17%} td.c-mean{width:19%} td.c-ex{width:35%} td.c-tip{width:29%}
+}
+/* ================= small phones (SE / 320-375) ================= */
+@media(max-width:374px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .sticky{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+  .top-byline{font-size:11.5px;padding:3px 8px 3px calc(8px + .08em)}
+  .stats{gap:7px;font-size:12px}
+  .theme-btn{font-size:11.5px;padding:4px 7px}
+  nav.chips a{font-size:12.5px}
+  .masthead .sub{font-size:14px}
+  td.c-form .form{font-size:19.5px}
+  .deck-bar button{font-size:13px}
+  .grade{font-size:13.5px}
+}
+/* ================= short landscape screens ================= */
+@media(max-height:520px) and (max-width:1024px){
+  .masthead{padding-top:16px}
+  .greet{padding-top:14px}
+  .flash{height:230px}
+  .face .form{font-size:34px}
+  .stage{padding-top:16px;padding-bottom:16px}
+}
 </style>
 </head>
 <body>
@@ -333,8 +481,8 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 <div class="topbar">
   <span class="top-byline">由 Ariel班班整理</span>
   <div class="stats">
-    <span class="stat"><span class="ic">✦</span> XP <span id="statXp">0</span></span>
-    <span class="stat"><span class="ic">★</span> <span id="statStars">0</span> / 18</span>
+    <span class="stat"><span class="ic">✦</span><span class="hide-m">XP</span> <span id="statXp">0</span></span>
+    <span class="stat"><span class="ic">★</span> <span id="statStars">0</span><span class="hide-m"> / 18</span></span>
     <span class="stat"><span class="heart">♥</span> <span id="statHearts">5</span></span>
   </div>
   <button class="theme-btn" id="themeBtn" type="button">夜间护眼</button>
@@ -447,53 +595,17 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 <!-- ============ 速查字典 ============ -->
 <div class="view active" id="view-dict">
 
-<header class="masthead">
+<header class="masthead" id="top">
   <div class="mast-en">IELTS Vocabulary</div>
   <p class="mast-sub">常见前缀 · 后缀 · 词根 ｜ 中英双语学习手册</p>
   <div class="mast-rule"></div>
   <h1>易混淆词根词缀</h1>
   <p class="mast-byline">由 Ariel班班整理</p>
-  <p class="sub">每一组都按同一顺序排：<b>构词成分 → 核心含义 → 常见例词 → 怎么记</b>。不用通读——背词时拼写拿不准，或闯关卡住了，来这里搜一下、瞄一眼判断方法就走。</p>
-  <p class="chap-byline" style="text-align:center;margin-top:26px"><span>由 Ariel班班整理</span></p>
+  <p class="sub">每一组都按同一顺序排：<b>构词成分 → 核心含义 → 常见例词 → 怎么记</b>。不用通读——背词时拼写拿不准，或闯关卡住了，点下面章节跳过去，瞄一眼判断方法就走。</p>
+  <p class="chap-byline mast-dup" style="text-align:center;margin-top:26px"><span>由 Ariel班班整理</span></p>
 </header>
 
-<div class="group">
-  <div class="group-title"><h3>先记住三条</h3></div>
-  <div class="tbl-wrap"><table class="hand">
-    <thead><tr><th>构词成分</th><th>核心含义</th><th>常见例词</th><th>怎么记</th></tr></thead>
-    <tbody>
-      <tr data-searchable>
-        <td class="c-form"><span class="form">-er / -or / -ar</span><span class="tag">做事的人</span></td>
-        <td class="c-mean">名词：做某事的人或工具</td>
-        <td class="c-ex"><b>teacher</b> 老师、<b>interpreter</b> 口译员、<b>actor</b> 演员、<b>burglar</b> 夜盗</td>
-        <td class="c-tip">拿不准就写 <b>-er</b>（默认款）；正式职业、拉丁词根用 <b>-or</b>；<b>-ar</b> 只有一小串名单，单独记。</td>
-      </tr>
-      <tr data-searchable>
-        <td class="c-form"><span class="form">pre- / pro- / per-</span><span class="tag">方向前缀</span></td>
-        <td class="c-mean">之前 / 向前·支持 / 贯穿·完全</td>
-        <td class="c-ex"><b>preview</b> 预览、<b>progress</b> 进步、<b>permit</b> 允许</td>
-        <td class="c-tip"><b>pre 看时间</b>（之前）、<b>pro 看方向</b>（向前 / 支持）、<b>per 看穿透</b>（贯穿 / 完全）。</td>
-      </tr>
-      <tr data-searchable>
-        <td class="c-form"><span class="form">com- / con-</span><span class="tag">一起</span></td>
-        <td class="c-mean">一起、共同</td>
-        <td class="c-ex"><b>combine</b> 结合、<b>compete</b> 竞争、<b>connect</b> 连接、<b>conservation</b> 保护</td>
-        <td class="c-tip">后面跟 <b>b / m / p</b> 用 com-，其他多用 con-——嘴唇要闭合的音前面用 m。</td>
-      </tr>
-    </tbody>
-  </table></div>
-  <div class="howto"><span>用法就一条：别通读，卡住就搜，瞄一眼就走。</span>
-    <button class="btn small" data-goto="play" type="button">学完去闯关</button>
-    <button class="btn ghost small" data-goto="cards" type="button">翻闪卡</button>
-  </div>
-</div>
-
 <div class="sticky">
-  <div class="searchrow">
-    <input id="search" type="search" placeholder="搜词缀 / 单词 / 中文，如：burglar、一起、-tion" aria-label="搜索词根词缀">
-    <button id="clearSearch" type="button">清除</button>
-  </div>
-  <p id="searchMsg" aria-live="polite"></p>
   <nav class="chips" aria-label="章节导航">
     <a class="hot" href="#prefix">易混前缀</a>
     <a class="hot" href="#suffix">易混后缀</a>
@@ -502,8 +614,41 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
     <a href="#spelling">常见易错拼写</a>
     <a href="#cheat">一页速查</a>
     <a href="#quiz">自测 24 题</a>
+    <a href="#top">回到顶部</a>
   </nav>
 </div>
+
+<div class="group">
+  <div class="group-title"><h3>先记住三条</h3></div>
+  <div class="tbl-wrap"><table class="hand">
+    <thead><tr><th>构词成分</th><th>核心含义</th><th>常见例词</th><th>怎么记</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c-form"><span class="form">-er / -or / -ar</span><span class="tag">做事的人</span></td>
+        <td class="c-mean">名词：做某事的人或工具</td>
+        <td class="c-ex"><b>teacher</b> 老师、<b>interpreter</b> 口译员、<b>actor</b> 演员、<b>burglar</b> 夜盗</td>
+        <td class="c-tip">拿不准就写 <b>-er</b>（默认款）；正式职业、拉丁词根用 <b>-or</b>；<b>-ar</b> 只有一小串名单，单独记。</td>
+      </tr>
+      <tr>
+        <td class="c-form"><span class="form">pre- / pro- / per-</span><span class="tag">方向前缀</span></td>
+        <td class="c-mean">之前 / 向前·支持 / 贯穿·完全</td>
+        <td class="c-ex"><b>preview</b> 预览、<b>progress</b> 进步、<b>permit</b> 允许</td>
+        <td class="c-tip"><b>pre 看时间</b>（之前）、<b>pro 看方向</b>（向前 / 支持）、<b>per 看穿透</b>（贯穿 / 完全）。</td>
+      </tr>
+      <tr>
+        <td class="c-form"><span class="form">com- / con-</span><span class="tag">一起</span></td>
+        <td class="c-mean">一起、共同</td>
+        <td class="c-ex"><b>combine</b> 结合、<b>compete</b> 竞争、<b>connect</b> 连接、<b>conservation</b> 保护</td>
+        <td class="c-tip">后面跟 <b>b / m / p</b> 用 com-，其他多用 con-——嘴唇要闭合的音前面用 m。</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <div class="howto"><span>用法就一条：别通读，卡住就点章节跳过去，瞄一眼就走。</span>
+    <button class="btn small" data-goto="play" type="button">学完去闯关</button>
+    <button class="btn ghost small" data-goto="cards" type="button">翻闪卡</button>
+  </div>
+</div>
+
 
 <section class="dict-sec" id="prefix">
   <div class="sec-head"><div class="badge">第一章</div><h2>易混前缀｜方向与关系</h2><span class="byline">由 Ariel班班整理</span></div>
@@ -523,7 +668,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
   <div class="sec-head"><div class="badge">第三章</div><h2>高频词根｜60 个</h2><span class="byline">由 Ariel班班整理</span></div>
   <p class="sec-desc">词根是单词的<b>心脏</b>。认识一个根，一串词都能猜。每个根配一句钩子 + 一组词族，背词时先拆：<b>前缀 + 词根 + 后缀</b>。</p>
   <div id="rootGrid"></div>
-  <div class="card spell" style="margin-top:16px" data-searchable>
+  <div class="card spell" style="margin-top:16px">
     <h4>拆词练一练（先自己拆，再看答案）</h4>
     <div class="pair">
       <span><b>transport</b> = trans 跨越 + port 携带 → 运输</span>
@@ -556,7 +701,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 <section class="dict-sec" id="cheat">
   <div class="sec-head"><div class="badge">第六章</div><h2>一页速查表</h2><span class="byline">由 Ariel班班整理</span></div>
   <p class="sec-desc">背词卡住时，<b>30 秒定位</b>。建议截图存手机，地铁上也能瞄一眼。</p>
-  <div class="tbl-wrap" data-searchable>
+  <div class="tbl-wrap">
     <table class="hand cheat">
       <thead><tr><th>卡住的地方</th><th>先想这句</th><th>例子</th></tr></thead>
       <tbody id="cheatBody"></tbody>
@@ -604,7 +749,7 @@ html[data-theme="night"] ::selection{background:#2c4a68;color:#fff}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function affixRow(item){
   var tag=item.tag?'<span class="tag">'+esc(item.tag)+'</span>':"";
-  return '<tr data-searchable>'+
+  return '<tr>'+
     '<td class="c-form"><span class="form">'+esc(item.form)+'</span>'+tag+'</td>'+
     '<td class="c-mean">'+esc(item.mean)+'</td>'+
     '<td class="c-ex">'+item.ex+'</td>'+
@@ -772,7 +917,7 @@ var ROOTS=[
 ];
 document.getElementById("rootGrid").innerHTML='<div class="group">'+
   handTable(["词根","核心含义","词族例词","记忆钩子"],ROOTS.map(function(r){
-    return '<tr data-searchable>'+
+    return '<tr>'+
       '<td class="c-form"><span class="form">'+esc(r[0])+'</span></td>'+
       '<td class="c-mean">'+esc(r[1])+'</td>'+
       '<td class="c-ex">'+r[3]+'</td>'+
@@ -818,7 +963,7 @@ var SPELLING=[
 {title:"形近词大乱斗",body:'<div class="pair"><span><b>affect</b> 影响（动词）/ <b>effect</b> 效果（名词）</span><span><b>principal</b> 校长/主要的 / <b>principle</b> 原则</span><span><b>stationary</b> 静止的 / <b>stationery</b> 文具</span><span><b>compliment</b> 称赞 / <b>complement</b> 补充</span><span><b>advice</b> 建议（名词）/ <b>advise</b> 建议（动词）</span><span><b>practice</b> 练习（名词）/ <b>practise</b> 练习（动词，英式）</span><span><b>loose</b> 松的 / <b>lose</b> 失去</span><span><b>quiet</b> 安静 / <b>quite</b> 相当</span><span><b>desert</b> 沙漠 / <b>dessert</b> 甜点（双 s，因为想多吃）</span><span><b>through</b> 穿过 / <b>thorough</b> 彻底的 / <b>thought</b> 想法 / <b>though</b> 虽然 / <b>tough</b> 坚韧的</span></div>'}
 ];
 document.getElementById("spellGrid").innerHTML=SPELLING.map(function(s,i){
-  return '<article class="card spell" data-searchable><h4>'+esc(s.title)+'</h4>'+s.body+'</article>';
+  return '<article class="card spell"><h4>'+esc(s.title)+'</h4>'+s.body+'</article>';
 }).join("");
 
 /* ---------- 一页速查 ---------- */
@@ -951,34 +1096,6 @@ document.getElementById("qRestart").addEventListener("click",function(){
 });
 renderQ();
 
-/* ---------- 搜索 ---------- */
-var searchInput=document.getElementById("search"),searchMsg=document.getElementById("searchMsg");
-function doSearch(){
-  var q=searchInput.value.trim().toLowerCase();
-  var cards=document.querySelectorAll("[data-searchable]");
-  if(!q){
-    cards.forEach(function(c){c.classList.remove("hidden-by-search");});
-    document.querySelectorAll(".group").forEach(function(g){g.classList.remove("hidden-by-search");});
-    searchMsg.textContent="";
-    return;
-  }
-  var hit=0;
-  cards.forEach(function(c){
-    var ok=c.textContent.toLowerCase().indexOf(q)>-1;
-    c.classList.toggle("hidden-by-search",!ok);
-    if(ok)hit++;
-  });
-  document.querySelectorAll(".group").forEach(function(g){
-    var any=g.querySelector("[data-searchable]:not(.hidden-by-search)");
-    g.classList.toggle("hidden-by-search",!any);
-  });
-  searchMsg.textContent=hit?("找到 "+hit+" 条，往下翻就能看。"):"没找到，换个关键词试试，如 -tion、一起、burglar。";
-}
-searchInput.addEventListener("input",doSearch);
-document.getElementById("clearSearch").addEventListener("click",function(){
-  searchInput.value="";doSearch();searchInput.focus();
-});
-
 /* ================= 游戏层：闯关 / 闪卡 / 配对 ================= */
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var XP=0,totalStars=0;
@@ -1064,7 +1181,7 @@ function showPlayer(on){
   document.getElementById("mapHome").hidden=on;
   document.getElementById("player").hidden=!on;
   document.body.classList.toggle("playing",on);
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0,0);
 }
 document.getElementById("backMap").addEventListener("click",function(){showPlayer(false);renderPath();setHeartsStat(5);});
 function paintHearts(){
@@ -1210,7 +1327,7 @@ function finishLevel(){
   if(nl)nl.addEventListener("click",function(){startLevel(G.level+1);});
   document.getElementById("replayLevel").addEventListener("click",function(){startLevel(G.level);});
   document.getElementById("toMap").addEventListener("click",function(){showPlayer(false);renderPath();setHeartsStat(5);});
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0,0);
 }
 renderPath();
 
@@ -1348,7 +1465,7 @@ function gotoView(name){
   document.querySelectorAll(".bottomnav button").forEach(function(b){
     b.classList.toggle("on",b.getAttribute("data-view")===name);
   });
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0,0);
 }
 document.querySelectorAll(".bottomnav button").forEach(function(b){
   b.addEventListener("click",function(){gotoView(b.getAttribute("data-view"));});
