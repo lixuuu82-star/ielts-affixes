@@ -203,8 +203,6 @@ section.dict-sec{margin-top:58px;scroll-margin-top:calc(var(--search-h,96px) + 7
 .group-title h3 .en{font-size:21px}
 .group-title .hook{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
 .group-title .hook::before{content:"判断口诀：";font-weight:700;color:var(--navy)}
-.spell-grid{display:grid;gap:16px;margin-top:20px}
-@media(min-width:800px){.spell-grid{grid-template-columns:1fr 1fr}}
 .spell{padding:20px 22px}
 .spell h4{margin:0 0 10px;font-family:var(--serif);font-size:17.5px;font-weight:700;color:var(--navy);line-height:1.55}
 .spell p,.spell li{font-size:14.5px}
@@ -583,7 +581,6 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <div class="player" id="player" hidden>
     <div class="player-top">
       <button class="back-btn" id="backMap" type="button">← 关卡列表</button>
-      <span class="byline">由 Ariel班班整理</span>
       <span class="hearts" id="pHearts" aria-label="爱心"></span>
       <span class="combo" id="pCombo"></span>
     </div>
@@ -596,7 +593,6 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="view" id="view-cards">
   <div class="flash-wrap">
     <h2 class="sec-title">闪卡练习</h2>
-    <p class="byline head-byline">由 Ariel班班整理</p>
     <p class="sec-sub">先自己想意思，点卡片翻面验证。打完分自动下一张。</p>
     <div class="deck-bar" id="deckBar">
       <button type="button" data-deck="confuse" class="on">易混词缀</button>
@@ -635,7 +631,6 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="view" id="view-match">
   <div class="match-wrap">
     <h2 class="sec-title">配对练习</h2>
-    <p class="byline head-byline">由 Ariel班班整理</p>
     <p class="sec-sub">先点左边一个词缀，再点右边它的意思。配对成功就消除，全部消完过关。</p>
     <div class="flash-meta" style="margin-top:10px">
       <span id="mProg"></span><span id="mMoves"></span>
@@ -670,7 +665,6 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <a class="hot" href="#suffix">易混后缀</a>
     <a href="#roots">高频词根</a>
     <a href="#common">常用词缀</a>
-    <a href="#spelling">常见易错拼写</a>
     <a href="#cheat">一页速查</a>
     <a href="#quiz">自测 24 题</a>
     <a href="#top">回到顶部</a>
@@ -710,19 +704,19 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 
 <section class="dict-sec" id="prefix">
-  <div class="sec-head"><div class="badge">第一章</div><h2>易混前缀｜方向与关系</h2><span class="byline">由 Ariel班班整理</span></div>
+  <div class="sec-head"><div class="badge">第一章</div><h2>易混前缀｜方向与关系</h2></div>
   <p class="sec-desc">前缀决定<b>方向和关系</b>。最容易错的几组，本质是同一个意思换了长相（com/con、in/im），或者长得像意思完全不同（pre/pro/per）。</p>
   <div id="prefixGroups"></div>
 </section>
 
 <section class="dict-sec" id="suffix">
-  <div class="sec-head"><div class="badge">第二章</div><h2>易混后缀｜词性与拼写结尾</h2><span class="byline">由 Ariel班班整理</span></div>
+  <div class="sec-head"><div class="badge">第二章</div><h2>易混后缀｜词性与拼写结尾</h2></div>
   <p class="sec-desc">后缀决定<b>词性和拼写结尾</b>，也是拼写最容易丢分的地方。每组都给了判断顺序——先走默认款，再看例外名单。</p>
   <div id="suffixGroups"></div>
 </section>
 
 <section class="dict-sec" id="roots">
-  <div class="sec-head"><div class="badge">第三章</div><h2>高频词根｜61 个</h2><span class="byline">由 Ariel班班整理</span></div>
+  <div class="sec-head"><div class="badge">第三章</div><h2>高频词根｜61 个</h2></div>
   <p class="sec-desc">词根是单词的<b>心脏</b>。认识一个根，一串词都能猜。每个根的「怎么记」都给了锚点词或画面，再用词族把例词串起来；背词时先拆：<b>前缀 + 词根 + 后缀</b>。</p>
   <div id="rootGrid"></div>
   <div class="card spell" style="margin-top:16px">
@@ -741,19 +735,13 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="dict-sec" id="common">
-  <div class="sec-head"><div class="badge">第四章</div><h2>常用词缀｜不混但高频</h2><span class="byline">由 Ariel班班整理</span></div>
+  <div class="sec-head"><div class="badge">第四章</div><h2>常用词缀｜不混但高频</h2></div>
   <p class="sec-desc">这部分不用纠结拼写，<b>认意思</b>就行：前缀按意思分组，后缀按词性分组。阅读里见到生词，先认前缀后缀，意思猜个八九不离十。</p>
   <div id="commonGroups"></div>
 </section>
 
-<section class="dict-sec" id="spelling">
-  <div class="sec-head"><div class="badge">第五章</div><h2>常见易错拼写</h2><span class="byline">由 Ariel班班整理</span></div>
-  <p class="sec-desc">耳朵听不出来、只能靠规则记的，都收在这里。每张卡片给一条判断规则，拼写拿不准时查对应卡片即可。</p>
-  <div class="spell-grid" id="spellGrid"></div>
-</section>
-
 <section class="dict-sec" id="cheat">
-  <div class="sec-head"><div class="badge">第六章</div><h2>一页速查表</h2><span class="byline">由 Ariel班班整理</span></div>
+  <div class="sec-head"><div class="badge">第五章</div><h2>一页速查表</h2><span class="byline">由 Ariel班班整理</span></div>
   <p class="sec-desc">背词卡住时，<b>30 秒定位</b>。建议截图存手机，地铁上也能瞄一眼。</p>
   <div class="tbl-wrap">
     <table class="hand cheat">
@@ -764,7 +752,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="dict-sec" id="quiz">
-  <div class="sec-head"><div class="badge">第七章</div><h2>自测｜24 题复习练习</h2><span class="byline">由 Ariel班班整理</span></div>
+  <div class="sec-head"><div class="badge">第六章</div><h2>自测｜24 题复习练习</h2><span class="byline">由 Ariel班班整理</span></div>
   <p class="sec-desc">专考这几个常见易错点，<b>无提示、拼写算分</b>。选完立刻判，错题最后集中复盘（带中文翻译和解析）。</p>
   <div class="card quiz-card">
     <div class="quiz-top">
@@ -786,6 +774,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 <footer>
   查一次 · 错一次 · 再查一次 —— 三次就长脑子里了
+  <span class="foot-byline">由 Ariel班班整理</span>
 </footer>
 </div>
 </main>
@@ -1002,21 +991,6 @@ var COMMON_GROUPS=[
 ];
 renderGroups("commonGroups",COMMON_GROUPS,"常用词缀");
 
-/* ---------- 常见易错拼写 ---------- */
-var SPELLING=[
-{title:"metallurgy —— 易错拼写卡",body:'<div class="big">metall + ur<span class="g">g</span>y</div><p>它读 /mɪˈtælədʒi/，最后是“吉”的音，耳朵容易误导人写成 ry——但那个“吉”是 <b>g</b> 发出来的，结尾必须是 <b>-urgy</b>。</p><p><b>metall</b> = metal 多一个 l，两个 l 像两根钢条；<b>-urgy</b> = 干活儿的尾巴，surgery（外科）也是它。冶金 = 金属 + 干活儿，干活儿的尾巴带 g。</p>'},
-{title:"不发音字母 —— 写出来但不读",body:'<div class="pair"><span><b>k</b>nife 刀、<b>k</b>now 知道</span><span><b>w</b>rite 写、<b>w</b>rong 错</span><span>dou<b>b</b>t 怀疑、de<b>b</b>t 债务</span><span>is<b>l</b>and 岛、ca<b>l</b>m 平静</span><span>si<b>g</b>n 标志、desi<b>g</b>n 设计</span><span><b>p</b>sychology 心理学</span></div><p>记法：kn-、wr- 开头第一个字母不读；sign/design 的 g 不读，但 signal（信号）里 g 就读出来了——词族一起记。</p>'},
-{title:"双写辅音 —— 短元音 + 单辅音结尾",body:'<p>重读闭音节：<b>stop → stopped</b>、<b>plan → planned</b>、<b>big → bigger</b>。先双写再加 -ed/-ing/-er。</p><p>英式双写 l：<b>travel → travelled</b>、<b>cancel → cancelled</b>（美式单 l）。</p><p>前缀同化双写：<b>illegal、irregular、different、occur、apply、attend</b>——双写字母多半是前缀变的马甲。</p>'},
-{title:"ie / ei —— 先 i 后 e 是常态",body:'<p>口诀：<b>i before e, except after c</b>（c 后面用 ei）。</p><div class="pair"><span>bel<b>ie</b>ve 相信</span><span>f<b>ie</b>ld 田野</span><span>rec<b>ei</b>ve 收到</span><span>perc<b>ei</b>ve 察觉</span><span>w<b>ei</b>ght 重量（例外）</span><span>for<b>ei</b>gn 外国的（例外）</span></div><p>receive / perceive 里的词根是 ceiv，ei 在 c 后面，正好对上口诀；名词形变 cept：reception。</p>'},
-{title:"词尾变化三件套",body:'<ul><li><b>去 e 加 -ing</b>：make → making、write → writing（但 see → seeing 不去）</li><li><b>y 变 i</b>：happy → happiness、study → studied（元音 + y 不变：play → played）</li><li><b>-ie 变 y 加 -ing</b>：lie → lying、die → dying</li></ul>'},
-{title:"preservation / conservation / protection",body:'<p><b>preservation</b> = 原样保存、不让它变：preservation of historic buildings 保存历史建筑、food preservation 食品保鲜。重点是“别动它”。</p><p><b>conservation</b> = 保护着用、可持续地管：wildlife conservation 野生动物保育、energy conservation 节能。重点是“省着用”。</p><p><b>protection</b> = 防伤害的保护：child protection 儿童保护、sun protection 防晒。</p><p>记法：<b>preservation 封存起来，conservation 省着用，protection 挡伤害。</b></p>'},
-{title:"campaign / competition / contest / election",body:'<p><b>campaign</b> = 为目标组织的一系列活动：election campaign 竞选活动、advertising campaign 广告活动、charity campaign 慈善筹款。它有“竞选”义，但没有“竞争”义。</p><p><b>competition</b> = 竞争/比赛；<b>contest</b> = 具体争夺（规模较小）；<b>election</b> = 选举投票本身；<b>run for</b> = 竞选（动词）；<b>candidate</b> = 候选人。</p><p>串起来：候选人 <b>run for</b> office，组织 <b>campaign</b> 拉票，<b>election</b> 当天投票，全程充满 <b>competition</b>。</p>'},
-{title:"形近词大乱斗",body:'<div class="pair"><span><b>affect</b> 影响（动词）/ <b>effect</b> 效果（名词）</span><span><b>principal</b> 校长/主要的 / <b>principle</b> 原则</span><span><b>stationary</b> 静止的 / <b>stationery</b> 文具</span><span><b>compliment</b> 称赞 / <b>complement</b> 补充</span><span><b>advice</b> 建议（名词）/ <b>advise</b> 建议（动词）</span><span><b>practice</b> 练习（名词）/ <b>practise</b> 练习（动词，英式）</span><span><b>loose</b> 松的 / <b>lose</b> 失去</span><span><b>quiet</b> 安静 / <b>quite</b> 相当</span><span><b>desert</b> 沙漠 / <b>dessert</b> 甜点（双 s，因为想多吃）</span><span><b>through</b> 穿过 / <b>thorough</b> 彻底的 / <b>thought</b> 想法 / <b>though</b> 虽然 / <b>tough</b> 坚韧的</span></div>'}
-];
-document.getElementById("spellGrid").innerHTML=SPELLING.map(function(s,i){
-  return '<article class="card spell" data-key="'+esc("常见易错拼写|"+s.title)+'"><h4>'+esc(s.title)+'</h4>'+s.body+'</article>';
-}).join("");
-
 /* ---------- 一页速查 ---------- */
 var CHEAT=[
 ["-er / -or / -ar 选哪个","默认 -er；正式职业/机器 -or；-ar 背名单","interpreter · actor · burglar"],
@@ -1030,9 +1004,9 @@ var CHEAT=[
 ["-ful / -less","-ful 一个 l；-less 双 s","careful · careless"],
 ["-ic / -ical","意思不同，整对记","economic 经济的 / economical 省钱的"],
 ["双写字母开头","多半是 ad-/ob- 前缀同化","apply · occur · different"],
-["ie / ei","i 在 e 前，c 后面反过来","believe · receive"],
+["inter- / intra-","inter 之间，intra 内部","internet · intranet"],
 ["拆生词","前缀 + 词根 + 后缀，先认词性再猜义","transport = trans + port"],
-["preservation 等三兄弟","封存 / 省着用 / 挡伤害","preservation · conservation · protection"]
+["rupt 词根","先想“破”：erupt 破出来，interrupt 中间打破","erupt · interrupt · corrupt"]
 ];
 document.getElementById("cheatBody").innerHTML=CHEAT.map(function(r){
   return '<tr data-key="'+esc("一页速查|"+r[0])+'"><td data-l="卡住"><span class="en">'+esc(r[0])+'</span></td><td data-l="先想">'+esc(r[1])+'</td><td data-l="例子"><span class="en">'+esc(r[2])+'</span></td></tr>';
@@ -1058,9 +1032,9 @@ var QUIZ=[
 {q:"She is a talented ___ who plays the piano beautifully.",t:"她是一位有才华的音乐家，钢琴弹得很好。",o:["musition","musician","musican","musicer"],a:1,why:"职业名词用 -cian：musician。读音像“申”，但指的是人就写 -cian。"},
 {q:"Please be ___ when you cross the road.",t:"过马路时请小心。",o:["carefull","careful","careless","carefuly"],a:1,why:"-ful 只有一个 l：careful。careless 是粗心的，意思反了。"},
 {q:"This car is very ___ ; it uses little petrol.",t:"这辆车很省油。",o:["economic","economical","economy","economics"],a:1,why:"economical 是省钱/节约的；economic 是经济的（economic growth 经济增长）。"},
-{q:"The ___ of historic buildings requires money and careful planning.",t:"保护历史建筑需要资金和周密规划。",o:["conservation","protection","preservation","reservation"],a:2,why:"历史建筑是“原样保存、不让它变”，用 preservation；conservation 是省着用，protection 是挡伤害。"},
-{q:"The charity launched a ___ to raise money for clean water.",t:"这家慈善机构发起了一场为清洁饮水筹款的活动。",o:["competition","campaign","council","contest"],a:1,why:"launched a ___ to raise money，发起的是活动 campaign。competition 是竞争本身。"},
-{q:"___ is the science of extracting metals from ores.",t:"冶金学是从矿石中提取金属的科学。",o:["Metallury","Metallurgy","Metalurgy","Metallargy"],a:1,why:"metall + urgy，尾巴带 g：metall 是 metal 多一个 l，-urgy 是干活儿的尾巴。"},
+{q:"The company uses an ___ so that only staff inside the office can share files.",t:"公司使用内联网，只有办公室内部员工能共享文件。",o:["internet","intranet","introduce","international"],a:1,why:"intra- 是在内部：intranet 只有公司内能用；inter- 是在之间，internet 连接全世界。"},
+{q:"She bought fresh bread at the ___ near her home.",t:"她在家附近的面包房买了新鲜面包。",o:["bakary","bakery","bakory","baker"],a:1,why:"-ery 常是做事的场所：bakery 面包房。baker 是做面包的人，不是地方。"},
+{q:"The volcano may ___ at any moment, sending ash into the sky.",t:"火山随时可能爆发，把火山灰喷向天空。",o:["interrupt","erupt","corrupt","bankrupt"],a:1,why:"rupt 是破：e 向外 + rupt 破 = erupt 破出来，就是爆发。interrupt 是从中间打破（打断）。"},
 {q:"She won a ___ that paid for her two years of study abroad.",t:"她赢得了一笔奖学金，资助她两年的海外学习。",o:["prize","fellowship","friendship","leadership"],a:1,why:"资助学者读书的钱是 fellowship。prize 是奖品本身。"},
 {q:"The two companies decided to ___ on the new project.",t:"两家公司决定在新项目上合作。",o:["cooperate","comoperate","conoperate","co-operateed"],a:0,why:"co- 后跟元音 o：cooperate = co 一起 + operate 做事。"},
 {q:"The film is in French, but the English ___ at the bottom help me follow it.",t:"这部电影是法语的，但画面下方的英文字幕帮我跟上剧情。",o:["supertitles","subtitles","intertitles","overtitles"],a:1,why:"sub- 是在下面：subtitles 字幕在画面下方。super- 是在上面。"}
@@ -1197,11 +1171,11 @@ var LEVELS=[
   B("拼出「水族馆」","水 + 场所",["aqua","rium"],["bio","logy"],"aqua 水 + -arium 场所 = aquarium 水族馆。"),
   C("Few animals can ___ without water for long.","很少有动物能长时间没水存活。",["survive","revive","arrive","derive"],0,"survive 是存活，里面藏着 viv = 活（vitamin 维生素是生命素）。")]},
 {title:"综合复习",sub:"把常见易错点全部再练一遍",node:"★",
- hook:'<p><span class="en">preservation</span> 封存起来（历史建筑原样保存），<span class="en">conservation</span> 省着用（野生动物保育），<span class="en">protection</span> 挡伤害（防晒、儿童保护）。</p><p><span class="en">campaign</span> 是为目标组织的一系列活动（竞选活动、筹款活动），竞争本身是 <span class="en">competition</span>。</p><p><span class="en">metallurgy</span> 的尾巴带 g：metall + urgy。</p>',
+ hook:'<p><span class="en">inter-</span> 是在之间（internet 连接全世界），<span class="en">intra-</span> 是在内部（intranet 只有公司内）。</p><p><span class="en">-ery</span> 常是做事的场所：bakery 面包房；<span class="en">rupt</span> 是破：erupt 破出来就是爆发，corrupt 彻底坏掉就是腐败。</p><p><span class="en">-ship</span> 是身份和状态：fellowship 奖学金；<span class="en">sub-</span> 在下面：subtitles 字幕在画面下方。</p>',
  qs:[QUIZ[18],QUIZ[19],QUIZ[20],QUIZ[21],QUIZ[23],
-  B("拼出「冶金学」","金属 + 干活儿的尾巴",["metall","urgy"],["ury","argy"],"metall + urgy，尾巴带 g：metall 是 metal 多一个 l，-urgy 是干活儿的尾巴。"),
-  C("Energy ___ means using less energy, not stopping completely.","节能是少用能源，而不是完全不用。",["preservation","conservation","protection","reservation"],1,"省着用是 conservation。preservation 是封存不动。"),
-  B("拼出「原样保存」","提前护住，不让它变",["pre","serv","ation"],["con","pro"],"pre 提前 + serv 守 + ation = preservation。conservation 是省着用，别混。")]}
+  B("拼出「内联网」","只有公司内部用的网",["intra","net"],["inter","intro"],"intra- 是在内部：intra + net = intranet。inter- 是在之间，那是 internet。"),
+  C("Officials who take bribes are ___.","收受贿赂的官员是腐败的。",["interrupt","erupt","corrupt","bankrupt"],2,"rupt 是破：corrupt 是彻底坏掉，就是腐败。bankrupt 是银行破了（破产）。"),
+  B("拼出「面包房」","烘焙的场所",["bak","ery"],["ary","ory"],"-ery 常是场所：bak + ery = bakery。baker 是做面包的人，bakery 是地方。")]}
 ];
 
 var levelBest=LEVELS.map(function(){return{stars:0,best:null};});
@@ -1529,7 +1503,6 @@ indexGroups(PREFIX_GROUPS,"易混前缀");
 indexGroups(SUFFIX_GROUPS,"易混后缀");
 ROOTS.forEach(function(r){SEARCH_INDEX.push({cat:"高频词根",form:r[0],mean:r[1],ex:plain(r[3]),tip:r[2]});});
 indexGroups(COMMON_GROUPS,"常用词缀");
-SPELLING.forEach(function(sp){SEARCH_INDEX.push({cat:"常见易错拼写",form:sp.title,mean:"",ex:plain(sp.body),tip:""});});
 CHEAT.forEach(function(r){SEARCH_INDEX.push({cat:"一页速查",form:r[0],mean:r[1],ex:r[2],tip:""});});
 SEARCH_INDEX.forEach(function(e){
   e.key=e.cat+"|"+e.form;
